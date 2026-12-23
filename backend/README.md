@@ -31,11 +31,11 @@ Formato esperado de metadados:
   "model_version": "<versão declarada pelo operador>",
   "model_name": "<nome declarado pelo operador>",
   "scope": "classification_of_official_pha_label",
-  "threshold": null
+  "threshold": 0.5
 }
 ```
 
-`threshold` é opcional ou `null`; se presente, deve ser um número finito em `[0,1]`. O escopo não atesta que o artefato seja oficial: a API sempre retorna `is_official_label: false`.
+`threshold` é opcional ou `null`; se presente, deve ser um número finito em `[0,1]`. O artefato `sbdb-reconstructed-v1` usa `0.5` como limiar informativo de probabilidade de PHA (acima de 0,5 o estimador retorna PHA); ele não altera a saída nem o score. O escopo não atesta que o artefato seja oficial: a API sempre retorna `is_official_label: false`.
 
 O estimador carregado declara `classes_` numéricas exatamente 0 e 1, com `0=não PHA` e `1=PHA`. Strings, booleanos e codificações desconhecidas são rejeitadas; cada predição também é validada. O holdout e as limitações do modelo estão registrados no metadata e no README. Alinhe o runtime à versão de scikit-learn registrada, sem editar metadados para fingir compatibilidade.
 

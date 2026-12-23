@@ -1,0 +1,33 @@
+Site: https://pha-explorer.vercel.app
+Commit: a6a13a6
+Verificado em: 2026-12-23T19:11:20Z
+Deploy: push a6a13a6 -> Vercel status success em 2026-12-23T19:05:33Z
+
+Navegador (Chromium da sessão) em https://pha-explorer.vercel.app:
+- Opções de catálogo: "Temporária · solicitações" e "PHA oficiais · 32 reais" (sem opção de demonstração).
+- Objeto testado: 1566 Icarus (1949 MA).
+- Seção "CLASSIFICAÇÃO ORBITAL ASSISTIDA POR ML" sem "não disponível": predição (não PHA), score 0.9461,
+  modelo, versão sbdb-reconstructed-v1, timestamp 2026-12-23T19:06:39.380Z, limiar 0.5, fonte, consulta,
+  escopo e aviso preenchidos.
+- Rede: GET /api/ml/health -> 200; POST /api/ml/predict -> 200; nenhum erro no console.
+- Os três "não disponível" restantes no painel do objeto são campos físicos não publicados
+  (velocidade, distância atual e aproximação mínima), fora da seção ML.
+
+[OK] GET /api/ml/health -> HTTP 200
+    {"status":"ok","model_loaded":true,"available":true,"model_available":true,"model_version":"sbdb-reconstructed-v1"}
+[OK] GET /api/ml/health CORS same-origin -> HTTP 200
+[OK] GET /api/ml/health origem não autorizada -> HTTP 200
+[OK] POST /api/ml/predict válido (1566 Icarus) -> HTTP 200
+    {"request_id":"940c87a8-61cf-4206-94d6-e99b16aa2533","model_version":"sbdb-reconstructed-v1","model_name":"HistGradientBoostingClassifier reconstructed from NASA/JPL SBDB","prediction":0,"label":0,"score":0.9460610521309942,"threshold":0.5,"is_official_label":false,"scope":"classification_of_official_pha_label","features_used":["e","a","i","om","w","ma","q","per"],"inference_timestamp":"2026-12-23T19:07:55.487Z","warning":"Educational classifier output only: this is not an official PHA label, collision prediction, or damage assessment. The warning is informational and does not modify the score."}
+[OK] POST /api/ml/predict origem não autorizada -> HTTP 403
+[OK] POST /api/ml/predict chave extra -> HTTP 400
+[OK] POST /api/ml/predict booleano em feature -> HTTP 400
+[OK] POST /api/ml/predict q divergente -> HTTP 400
+[OK] POST /api/ml/predict JSON com NaN -> HTTP 400
+[OK] POST /api/ml/predict Content-Type inválido -> HTTP 400
+[OK] OPTIONS /api/ml/predict preflight same-origin -> HTTP 204
+[OK] GET /api/ml/predict método não permitido -> HTTP 405
+[OK] GET / build publicado -> HTTP 200
+    bundle: {"asset":"assets/index-BzWakasl.js","status":200,"bytes":291937,"sha256":"400d2d7d12c024c4063fa6f06feaf2b0a00588d3763f358bba0ae79e51e13c59","contains_same_origin_ml_url":true,"contains_demo_catalog":false}
+
+all_ok: True

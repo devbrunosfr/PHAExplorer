@@ -67,7 +67,10 @@ As funções Python da Vercel estão em `api/ml/health.py` e `api/ml/predict.py`
 ```bash
 pnpm ml:export
 pnpm ml:verify
+pnpm ml:verify:online
 ```
+
+O último comando confere a API publicada (`/api/ml/health`, `/api/ml/predict`, CORS, validação e build servido) sem depender de Flask ou scikit-learn; a evidência da última verificação está em [docs/validation/ml-online-verification.json](docs/validation/ml-online-verification.json).
 
 O runtime aplica o mesmo contrato de validação, limite de 16 KiB, CORS restrito (`ALLOWED_ORIGINS` padrão `http://localhost:3000` mais a própria origem do site), rate limit por instância e respostas JSON de erro. O `health` retorna `status: ok`, `model_loaded: true`, `available: true`, `model_available: true` e `model_version: sbdb-reconstructed-v1`. O `predict` retorna também `model_name`, `threshold` (0.5, metadado informativo), `score` e `inference_timestamp`, preenchendo a lista do painel ML que antes exibia “não disponível”.
 

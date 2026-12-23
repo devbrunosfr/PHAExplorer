@@ -1,0 +1,178 @@
+{
+  "generated_at": "2026-12-23T19:11:20Z",
+  "site": "https://pha-explorer.vercel.app",
+  "commit": "a6a13a6",
+  "deployment": "Push a6a13a6 -> Vercel status success (2026-12-23T19:05:33Z)",
+  "browser_ui_check": {
+    "url": "https://pha-explorer.vercel.app",
+    "catalog_options": [
+      "Temporária · solicitações",
+      "PHA oficiais · 32 reais"
+    ],
+    "demo_option_present": false,
+    "selected_object": "1566 Icarus (1949 MA)",
+    "ml_section_has_nao_disponivel": false,
+    "ml_section_fields": {
+      "Predição ML (rótulo PHA)": "não PHA",
+      "PHA oficial NASA/JPL": "PHA (oficial NASA/JPL)",
+      "Score de decisão": "0.9461",
+      "Modelo": "HistGradientBoostingClassifier reconstructed from NASA/JPL SBDB",
+      "Versão do modelo": "sbdb-reconstructed-v1",
+      "Timestamp da inferência": "2026-12-23T19:06:39.380Z",
+      "Limiar do modelo": "0.5",
+      "Fonte dos dados": "NASA/JPL SBDB — https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=20001566",
+      "Dados consultados em": "2026-11-26T19:21:26.291894+00:00",
+      "Escopo": "classification_of_official_pha_label"
+    },
+    "network_requests": [
+      {
+        "method": "GET",
+        "url": "https://pha-explorer.vercel.app/api/ml/health",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "url": "https://pha-explorer.vercel.app/api/ml/predict",
+        "status": 200
+      }
+    ],
+    "console_errors": [],
+    "note": "Os três 'não disponível' restantes no painel do objeto são campos físicos não publicados (velocidade, distância atual e aproximação mínima), fora da seção ML."
+  },
+  "results": [
+    {
+      "case": "GET /api/ml/health",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "cache_control": "no-store",
+      "body": {
+        "status": "ok",
+        "model_loaded": true,
+        "available": true,
+        "model_available": true,
+        "model_version": "sbdb-reconstructed-v1"
+      },
+      "ok": true
+    },
+    {
+      "case": "GET /api/ml/health CORS same-origin",
+      "status": 200,
+      "access_control_allow_origin": "https://pha-explorer.vercel.app",
+      "ok": true
+    },
+    {
+      "case": "GET /api/ml/health origem não autorizada",
+      "status": 200,
+      "access_control_allow_origin": null,
+      "ok": true
+    },
+    {
+      "case": "POST /api/ml/predict válido (1566 Icarus)",
+      "status": 200,
+      "access_control_allow_origin": "https://pha-explorer.vercel.app",
+      "request_id_matches_header": true,
+      "body": {
+        "request_id": "940c87a8-61cf-4206-94d6-e99b16aa2533",
+        "model_version": "sbdb-reconstructed-v1",
+        "model_name": "HistGradientBoostingClassifier reconstructed from NASA/JPL SBDB",
+        "prediction": 0,
+        "label": 0,
+        "score": 0.9460610521309942,
+        "threshold": 0.5,
+        "is_official_label": false,
+        "scope": "classification_of_official_pha_label",
+        "features_used": [
+          "e",
+          "a",
+          "i",
+          "om",
+          "w",
+          "ma",
+          "q",
+          "per"
+        ],
+        "inference_timestamp": "2026-12-23T19:07:55.487Z",
+        "warning": "Educational classifier output only: this is not an official PHA label, collision prediction, or damage assessment. The warning is informational and does not modify the score."
+      },
+      "ok": true
+    },
+    {
+      "case": "POST /api/ml/predict origem não autorizada",
+      "status": 403,
+      "access_control_allow_origin": null,
+      "error_code": "origin_forbidden",
+      "ok": true
+    },
+    {
+      "case": "POST /api/ml/predict chave extra",
+      "status": 400,
+      "error_code": "invalid_payload",
+      "fields": [
+        "x"
+      ],
+      "ok": true
+    },
+    {
+      "case": "POST /api/ml/predict booleano em feature",
+      "status": 400,
+      "error_code": "invalid_payload",
+      "fields": [
+        "e"
+      ],
+      "ok": true
+    },
+    {
+      "case": "POST /api/ml/predict q divergente",
+      "status": 400,
+      "error_code": "invalid_payload",
+      "fields": [
+        "a",
+        "e",
+        "q"
+      ],
+      "ok": true
+    },
+    {
+      "case": "POST /api/ml/predict JSON com NaN",
+      "status": 400,
+      "error_code": "invalid_json",
+      "ok": true
+    },
+    {
+      "case": "POST /api/ml/predict Content-Type inválido",
+      "status": 400,
+      "error_code": "invalid_content_type",
+      "ok": true
+    },
+    {
+      "case": "OPTIONS /api/ml/predict preflight same-origin",
+      "status": 204,
+      "access_control_allow_origin": "https://pha-explorer.vercel.app",
+      "access_control_allow_methods": "GET, HEAD, POST, OPTIONS",
+      "ok": true
+    },
+    {
+      "case": "GET /api/ml/predict método não permitido",
+      "status": 405,
+      "error_code": "method_not_allowed",
+      "ok": true
+    },
+    {
+      "case": "GET / build publicado",
+      "status": 200,
+      "index_bytes": 19329,
+      "index_has_demo_option": false,
+      "index_has_real_catalog_32": true,
+      "bundle": {
+        "asset": "assets/index-BzWakasl.js",
+        "status": 200,
+        "bytes": 291937,
+        "sha256": "400d2d7d12c024c4063fa6f06feaf2b0a00588d3763f358bba0ae79e51e13c59",
+        "contains_same_origin_ml_url": true,
+        "contains_demo_catalog": false
+      },
+      "ok": true
+    }
+  ],
+  "all_ok": true
+}

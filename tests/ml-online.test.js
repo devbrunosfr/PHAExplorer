@@ -16,6 +16,8 @@ test('build de produção configura a URL same-origin do serviço ML', () => {
   assert.equal(envProduction.includes('VITE_ML_API_URL='), true);
   assert.ok(text('.gitignore').includes('!.env.production'), '.env.production precisa ser versionado para o build da Vercel');
   assert.ok(text('scripts/package_delivery.py').includes("'.env.production'"), 'pacote entregue deve incluir .env.production');
+  assert.match(text('scripts/verify_online_ml.py'), /\/api\/ml\/health/);
+  assert.match(text('package.json'), /"ml:verify:online": "python3 scripts\/verify_online_ml\.py"/);
 });
 
 test('funções Vercel ML existem e o runtime puro está pinado ao artefato', () => {
