@@ -1,0 +1,16 @@
+Aguardando o deploy aplicar a verificação de origem (sonda OPTIONS sem acionar o modelo)...
+tentativa 1: OPTIONS origem proibida -> HTTP 403
+[OK] deploy aplicou bloqueio de origem: HTTP 403 para Origin https://evil.example
+[OK] preflight origem permitida: HTTP 204 · ACAO=https://pha-explorer.vercel.app
+Traceback (most recent call last):
+  File "C:\Users\025.042128\AppData\Local\Temp\opencode\PHA_Explorer_work\verify_assistant_online.py", line 51, in <module>
+    body = json.loads(raw.decode())
+  File "C:\Program Files\Python314\Lib\json\__init__.py", line 352, in loads
+    return _default_decoder.decode(s)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "C:\Program Files\Python314\Lib\json\decoder.py", line 345, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\Python314\Lib\json\decoder.py", line 363, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)

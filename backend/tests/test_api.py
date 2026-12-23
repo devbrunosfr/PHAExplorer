@@ -23,6 +23,14 @@ def _load_vercel_assistant():
     return module
 
 
+def _load_vercel_health():
+    path = ROOT / "api" / "assistant" / "health.py"
+    spec = importlib.util.spec_from_file_location("pha_vercel_health_for_tests", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
 def _invoke_handler(module, method: str, headers: dict, body: bytes = b""):
     handler = module.handler.__new__(module.handler)
     handler.headers = headers
@@ -454,3 +462,17 @@ def test_vercel_assistant_preflight_and_health_keep_cors():
     assert options["headers"].get("Access-Control-Allow-Origin") == headers["Origin"]
     health = _invoke_handler(module, "GET", headers)
     assert health["status"] == 200
+
+
+def test_vercel_assistant_health_function_is_public_and_cors_limited():
+    module = _load_vercel_health()
+    headers = {
+        "Origin": "https://pha-explorer.vercel.app",
+        "Host": "pha-explorer.vercel.app",
+        "x-forwarded-proto": "https",
+    }
+    allowed = _invoke_handler(module, "GET", headers)
+    assert allowed["status"] == 200
+    assert allowed["headers"].get("Access-Control-Allow-Origin") == headers["Origin"]
+    forbidden = _invoke_handler(module, "GET", {**headers, "Origin": "https://evil.example"})
+    assert forbidden["status"] == 403
