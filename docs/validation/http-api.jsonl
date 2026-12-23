@@ -1,0 +1,16 @@
+{"error_unexpected":false,"latency_ms":0.24,"request_id":"9ace34c4-3006-4f0d-a226-128936c0ba17","status":503,"test_type":"http-integration","version":null}
+{"error_unexpected":false,"latency_ms":0.192,"request_id":"dce893ec-553c-4557-ad17-21d31b287040","status":400,"test_type":"http-integration","version":null}
+{"error_unexpected":false,"latency_ms":0.07,"request_id":"b5f0a55f-2855-4842-bcea-e2d6ce40bb5a","status":403,"test_type":"http-integration","version":null}
+{"error_unexpected":false,"latency_ms":0.593,"request_id":"5889f929-4487-4364-9f6d-0661194ca3f1","status":200,"test_type":"http-mock-only","version":"test-only"}
+{"error_unexpected":false,"latency_ms":2.017,"request_id":"fcacf82a-b9da-4945-b856-a1c32b625c9e","status":503,"test_type":"http-integration","version":null}
+{"error_unexpected":false,"latency_ms":0.248,"request_id":"1c2646de-8f0f-4a33-8147-9df9a763a80e","status":400,"test_type":"http-integration","version":null}
+{"error_unexpected":false,"latency_ms":0.115,"request_id":"289a3d75-a248-48f7-929a-d288c13de093","status":403,"test_type":"http-integration","version":null}
+{"error_unexpected":false,"latency_ms":0.694,"request_id":"e4d8505e-5550-41f6-9fe1-2027c775c592","status":200,"test_type":"http-mock-only","version":"test-only"}
+{"error_unexpected":false,"latency_ms":1.863,"request_id":"933e0d2d-d876-42a9-9c9d-10875b715f5f","status":503,"test_type":"http-integration","version":null}
+{"error_unexpected":false,"latency_ms":0.24,"request_id":"bcb56871-ebd3-47bd-bd98-3d894c89cb8d","status":400,"test_type":"http-integration","version":null}
+{"error_unexpected":false,"latency_ms":0.109,"request_id":"dd784bb6-2f3b-4636-af2f-1483924ae126","status":403,"test_type":"http-integration","version":null}
+{"error_unexpected":false,"latency_ms":0.67,"request_id":"64cbf73c-fd5c-4c57-ac02-8617fbb869dd","status":200,"test_type":"http-mock-only","version":"test-only"}
+{"error_unexpected":false,"latency_ms":0.25,"request_id":"71004cdf-1e7d-4c18-9c55-07ce8ab62928","status":503,"test_type":"http-integration","version":null}
+{"error_unexpected":false,"latency_ms":0.199,"request_id":"c8c967cb-6d70-4c7f-849f-7a60c55ffeda","status":400,"test_type":"http-integration","version":null}
+{"error_unexpected":false,"latency_ms":0.104,"request_id":"18e8ef95-125e-476e-9f6e-a9ed90524ff4","status":403,"test_type":"http-integration","version":null}
+{"error_unexpected":false,"latency_ms":0.66,"request_id":"1d023b39-ceb4-4bab-82ab-e3680196af67","status":200,"test_type":"http-mock-only","version":"test-only"}

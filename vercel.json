@@ -1,0 +1,13 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "pnpm build",
+  "outputDirectory": "dist",
+  "rewrites": [
+    { "source": "/(.*)", "destination": "/index.html" }
+  ],
+  "functions": {
+    "api/**/*.py": {
+      "excludeFiles": "{tests/**,backend/tests/**,backend/models/**,data/ml_training/**,data/raw/**,notebooks/**,docs/**,*.joblib,*.pkl}"
+    }
+  }
+}

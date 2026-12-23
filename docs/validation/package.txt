@@ -1,0 +1,7 @@
+Comando executado: python3 scripts/package_delivery.py
+Resultado: ZIP gerado com fonte, build, dados reais, manifesto, raw de auditoria, fallback demonstrativo separado, testes, PDF original e documentação.
+Validação executada: CRC de cada entrada e SHA-256 de cada arquivo contra SHA256SUMS.txt; todos passaram.
+Inspeção adicional: 32 objetos no snapshot; README, API Flask, relatório, PDF, dist/index.html e fallback presentes; .git/node_modules/.venv/caches e ambientes privados ausentes.
+O SHA-256 externo acompanha o ZIP no arquivo .zip.sha256. Não é inserido dentro do próprio ZIP, evitando autorreferência.
+Este registro foi acrescentado após a validação inicial; a versão final é novamente gerada e verificada pelo mesmo empacotador antes da entrega.
+O artefato sbdb-reconstructed-v1 e seus metadados foram distribuídos e verificados por hash.

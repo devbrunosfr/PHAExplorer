@@ -1,0 +1,202 @@
+TAP version 13
+# Subtest: snapshot contém exatamente32 IDs reais oficiais NEA/PHA elegíveis e fonte/época/unidades
+ok 1 - snapshot contém exatamente32 IDs reais oficiais NEA/PHA elegíveis e fonte/época/unidades
+  ---
+  duration_ms: 5.888028
+  type: 'test'
+  ...
+# Subtest: SHA-256 verifica bytes exatos e cópia embutida idêntica
+ok 2 - SHA-256 verifica bytes exatos e cópia embutida idêntica
+  ---
+  duration_ms: 1.29224
+  type: 'test'
+  ...
+# Subtest: payload>32 recebe ordenação numérica estável e limite32 sem simulado
+ok 3 - payload>32 recebe ordenação numérica estável e limite32 sem simulado
+  ---
+  duration_ms: 6.066099
+  type: 'test'
+  ...
+# Subtest: menos de32 mantém contagem real sem completar com fictícios e descarta duplicados
+ok 4 - menos de32 mantém contagem real sem completar com fictícios e descarta duplicados
+  ---
+  duration_ms: 0.485925
+  type: 'test'
+  ...
+# Subtest: registro sem feature ou rótulo oficial inválido não entra no conjunto real
+ok 5 - registro sem feature ou rótulo oficial inválido não entra no conjunto real
+  ---
+  duration_ms: 0.381003
+  type: 'test'
+  ...
+# Subtest: fallback offline usa snapshot real embutido e nunca mistura os5 demonstrativos
+ok 6 - fallback offline usa snapshot real embutido e nunca mistura os5 demonstrativos
+  ---
+  duration_ms: 1.607371
+  type: 'test'
+  ...
+# Subtest: carregamento do snapshot valida hash SHA-256 antes de usá-lo
+ok 7 - carregamento do snapshot valida hash SHA-256 antes de usá-lo
+  ---
+  duration_ms: 11.798564
+  type: 'test'
+  ...
+# Subtest: Kepler resolve excentricidade alta, mantém período e rotação ω/nodo/inclinação
+ok 8 - Kepler resolve excentricidade alta, mantém período e rotação ω/nodo/inclinação
+  ---
+  duration_ms: 0.856933
+  type: 'test'
+  ...
+# Subtest: cada órbita e corpo mantêm ID; 32 meshes compartilham geometria e material
+ok 9 - cada órbita e corpo mantêm ID; 32 meshes compartilham geometria e material
+  ---
+  duration_ms: 42.326841
+  type: 'test'
+  ...
+# Subtest: orquestração não solicita rede no loop e UI declara posição/limitação/acessibilidade
+ok 10 - orquestração não solicita rede no loop e UI declara posição/limitação/acessibilidade
+  ---
+  duration_ms: 1.606264
+  type: 'test'
+  ...
+# Subtest: feature contract exports exactly eight ordered orbital fields and exact units
+ok 11 - feature contract exports exactly eight ordered orbital fields and exact units
+  ---
+  duration_ms: 3.070781
+  type: 'test'
+  ...
+# Subtest: valid real SBDB object yields only the canonical eight features
+ok 12 - valid real SBDB object yields only the canonical eight features
+  ---
+  duration_ms: 1.444267
+  type: 'test'
+  ...
+# Subtest: simulated data is ineligible and classify never calls fetch for it
+ok 13 - simulated data is ineligible and classify never calls fetch for it
+  ---
+  duration_ms: 1.103363
+  type: 'test'
+  ...
+# Subtest: missing URL or fetch is offline, and missing URL never fetches
+ok 14 - missing URL or fetch is offline, and missing URL never fetches
+  ---
+  duration_ms: 1.291912
+  type: 'test'
+  ...
+# Subtest: missing required values are reported, and null/strings/bools/NaN/Infinity are never coerced
+ok 15 - missing required values are reported, and null/strings/bools/NaN/Infinity are never coerced
+  ---
+  duration_ms: 1.113619
+  type: 'test'
+  ...
+# Subtest: orbital numeric boundaries and physical consistency are enforced
+ok 16 - orbital numeric boundaries and physical consistency are enforced
+  ---
+  duration_ms: 1.036047
+  type: 'test'
+  ...
+# Subtest: source URL, provider, verified flag, ISO timestamp, epoch, scale, and every unit are exact
+ok 17 - source URL, provider, verified flag, ISO timestamp, epoch, scale, and every unit are exact
+  ---
+  duration_ms: 1.075071
+  type: 'test'
+  ...
+# Subtest: relative URLs must be same-origin; HTTPS or localhost HTTP only
+ok 18 - relative URLs must be same-origin; HTTPS or localhost HTTP only
+  ---
+  duration_ms: 5.546886
+  type: 'test'
+  ...
+# Subtest: legacy prediction normalization invents no score, version, timestamp, or official label
+ok 19 - legacy prediction normalization invents no score, version, timestamp, or official label
+  ---
+  duration_ms: 0.960698
+  type: 'test'
+  ...
+# Subtest: modern response validates prediction, score, optional metadata, and compatible scope
+ok 20 - modern response validates prediction, score, optional metadata, and compatible scope
+  ---
+  duration_ms: 1.321673
+  type: 'test'
+  ...
+# Subtest: classify posts only features and maps HTTP/network/JSON/scope errors to stable statuses
+ok 21 - classify posts only features and maps HTTP/network/JSON/scope errors to stable statuses
+  ---
+  duration_ms: 4.198039
+  type: 'test'
+  ...
+# Subtest: request timeout returns even when fetch ignores AbortSignal
+ok 22 - request timeout returns even when fetch ignores AbortSignal
+  ---
+  duration_ms: 21.354193
+  type: 'test'
+  ...
+# Subtest: identical concurrent requests deduplicate and individual cancellation does not cancel another consumer
+ok 23 - identical concurrent requests deduplicate and individual cancellation does not cancel another consumer
+  ---
+  duration_ms: 1.67404
+  type: 'test'
+  ...
+# Subtest: TTL cache is reused, force bypasses it, health model version changes invalidate it
+ok 24 - TTL cache is reused, force bypasses it, health model version changes invalidate it
+  ---
+  duration_ms: 1.704326
+  type: 'test'
+  ...
+# Subtest: cache expires after TTL
+ok 25 - cache expires after TTL
+  ---
+  duration_ms: 21.502659
+  type: 'test'
+  ...
+# Subtest: selection guard invalidates stale selections and explicit invalidation
+ok 26 - selection guard invalidates stale selections and explicit invalidation
+  ---
+  duration_ms: 0.42194
+  type: 'test'
+  ...
+# Subtest: presentation is plain Portuguese text, keeps official PHA separate, and does not claim impact probability
+ok 27 - presentation is plain Portuguese text, keeps official PHA separate, and does not claim impact probability
+  ---
+  duration_ms: 0.843363
+  type: 'test'
+  ...
+# Subtest: cache keys include object ID and feature hash, even for equal orbital vectors
+ok 28 - cache keys include object ID and feature hash, even for equal orbital vectors
+  ---
+  duration_ms: 1.134634
+  type: 'test'
+  ...
+# Subtest: health reporting no model clears cached predictions and stale model metadata
+ok 29 - health reporting no model clears cached predictions and stale model metadata
+  ---
+  duration_ms: 1.098998
+  type: 'test'
+  ...
+# Subtest: zoom normalizado e limiar ativam somente nos últimos 15%
+ok 30 - zoom normalizado e limiar ativam somente nos últimos 15%
+  ---
+  duration_ms: 1.365972
+  type: 'test'
+  ...
+# Subtest: canvas off-screen amostra coordenadas da frase com densidade configurável
+ok 31 - canvas off-screen amostra coordenadas da frase com densidade configurável
+  ---
+  duration_ms: 1.047944
+  type: 'test'
+  ...
+# Subtest: assinatura inicia invisível, revela com pontos e desfaz suavemente
+ok 32 - assinatura inicia invisível, revela com pontos e desfaz suavemente
+  ---
+  duration_ms: 2.878237
+  type: 'test'
+  ...
+1..32
+# tests 32
+# suites 0
+# pass 32
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 254.118265

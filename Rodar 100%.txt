@@ -1,0 +1,4 @@
+powershell -Command "[Environment]::SetEnvironmentVariable('Path', [Environment]::GetEnvironmentVariable('Path', 'User') + ';C:\Users\025.042128\AppData\Roaming\npm', 'User')"
+cd /d
+npx pnpm install
+npx pnpm dev

@@ -1,0 +1,12 @@
+backend/models/
+data/ml_training/
+data/raw/
+notebooks/
+docs/specification/
+backend/tests/
+tests/
+*.joblib
+*.pkl
+__pycache__/
+*.pyc
+node_modules/

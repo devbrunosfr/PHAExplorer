@@ -1,0 +1,15 @@
+usage: psi_cli.py [-h] --baseline BASELINE --current CURRENT
+                  [--labels-confirmed-performance-decline]
+
+Calculate population stability index (PSI) for the eight API features. The
+tool does not measure accuracy or infer ground-truth degradation. A retraining
+review is recommended only when PSI exceeds 0.20 and the operator explicitly
+confirms an independently label-backed performance decline.
+
+options:
+  -h, --help            show this help message and exit
+  --baseline BASELINE   CSV baseline dataset
+  --current CURRENT     CSV current dataset
+  --labels-confirmed-performance-decline
+                        Operator attestation that a separate ground-truth-
+                        labeled evaluation proves degradation.

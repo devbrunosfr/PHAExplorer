@@ -1,0 +1,37 @@
+127.0.0.1 - - [26/Nov/2026 19:38:38] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [26/Nov/2026 19:38:38] "[35m[1mPOST /predict HTTP/1.1[0m" 503 -
+127.0.0.1 - - [26/Nov/2026 19:38:38] "[31m[1mPOST /predict HTTP/1.1[0m" 400 -
+127.0.0.1 - - [26/Nov/2026 19:38:38] "[31m[1mPOST /predict HTTP/1.1[0m" 403 -
+127.0.0.1 - - [26/Nov/2026 19:38:39] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [26/Nov/2026 19:38:39] "POST /predict HTTP/1.1" 200 -
+{
+  "note": "FakeModel apenas teste. Nenhum champion real foi fornecido ou avaliado.",
+  "results": [
+    {
+      "case": "health real sem champion",
+      "status": 200,
+      "model_loaded": false
+    },
+    {
+      "case": "predict sem champion",
+      "status": 503,
+      "error": "model_unavailable"
+    },
+    {
+      "case": "schema extras rejeitado",
+      "status": 400
+    },
+    {
+      "case": "CORS não autorizado",
+      "status": 403
+    },
+    {
+      "case": "Node -> HTTP Flask fixture explícita de teste",
+      "status": "success",
+      "version": "test-only",
+      "score": 0.75,
+      "cache": true
+    }
+  ]
+}
+

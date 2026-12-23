@@ -1,0 +1,7 @@
+Comandos:
+pnpm test
+env -u VITE_ML_API_URL pnpm build
+
+Resultado: 32 testes JavaScript aprovados, 0 falhas. Build Vite 7.2.2 aprovado; 21 módulos transformados. O teste cobre afastamento normalizado, limiar 85% da distância máxima, canvas off-screen, frase exata, densidade, estado invisível, opacidade máxima 0.55, easing/reversão e dispose.
+
+Integração: js/zoomSignature.js é instanciado uma vez em main.js após resize da câmera; update ocorre depois de controls.update(); resize recalcula o alvo. Nenhuma chamada de rede foi adicionada ao loop.

@@ -1,0 +1,15 @@
+node_modules
+dist
+.vite
+.venv
+.env
+.env.*
+!.env.example
+__pycache__
+*.pyc
+.pytest_cache
+backend/logs
+backend/models/*.joblib
+backend/models/*.pkl
+.DS_Store
+*.log

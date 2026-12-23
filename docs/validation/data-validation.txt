@@ -1,0 +1,2 @@
+OK: snapshot SHA-256,3 respostas raw,32 IDs reais,ordenação,unidades,época e seleção reproduzível.
+sha256:0ceaf201c239ae31c76f98f9fc82478ef138357cfc2598a1048f9c84ba7dcdd7

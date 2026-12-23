@@ -1,0 +1,7 @@
+{
+  "include": ["backend", "scripts", "tests/run_http_integration.py"],
+  "venvPath": ".",
+  "venv": ".venv",
+  "pythonVersion": "3.12",
+  "executionEnvironments": [{ "root": "." }]
+}

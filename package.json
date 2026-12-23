@@ -1,0 +1,19 @@
+{
+  "name": "pha-explorer",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.25.0",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node --test tests/*.test.js",
+    "catalog:collect": "python3 scripts/collect_catalog.py",
+    "catalog:replay": "python3 scripts/collect_catalog.py --from-raw",
+    "assistant:db": "python3 scripts/build_assistant_database.py",
+    "validate:data": "python3 scripts/validate_delivery.py"
+  },
+  "dependencies": { "three": "0.180.0" },
+  "devDependencies": { "vite": "^7.3.2" }
+}

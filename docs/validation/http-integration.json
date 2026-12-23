@@ -1,0 +1,30 @@
+{
+  "note": "FakeModel apenas teste. Nenhum champion real foi fornecido ou avaliado.",
+  "results": [
+    {
+      "case": "health real sem champion",
+      "status": 200,
+      "model_loaded": false
+    },
+    {
+      "case": "predict sem champion",
+      "status": 503,
+      "error": "model_unavailable"
+    },
+    {
+      "case": "schema extras rejeitado",
+      "status": 400
+    },
+    {
+      "case": "CORS não autorizado",
+      "status": 403
+    },
+    {
+      "case": "Node -> HTTP Flask fixture explícita de teste",
+      "status": "success",
+      "version": "test-only",
+      "score": 0.75,
+      "cache": true
+    }
+  ]
+}

@@ -1,0 +1,186 @@
+{
+  "schemaVersion": 1,
+  "title": "Base de conhecimento local — PHA & Explorer",
+  "asOf": "2026-11-26",
+  "topQuestions": [
+    {
+      "id": "asteroid_identity",
+      "question": "O que é este asteroide e o que o projeto sabe sobre ele?",
+      "examples": ["Quem é o asteroide Icarus?", "O que sabem sobre 20001566?", "Encontre 1999 XK136"],
+      "coverage": "Busca pelo nome completo, nome comum quando constar no full_name, designação P, designação provisória e SPK ID; resposta com todos os campos retornados pela coleta local."
+    },
+    {
+      "id": "pha_and_risk",
+      "question": "Esse asteroide é perigoso ou pode atingir a Terra?",
+      "examples": ["O que significa PHA?", "Quais têm menor MOID?", "Algum vai colidir com a Terra?"],
+      "coverage": "Explica a classificação PHA e pode ordenar apenas os registros locais por MOID ou diâmetro, sem converter essas medidas em previsão ou probabilidade de impacto."
+    },
+    {
+      "id": "numbers_and_orbits",
+      "question": "O que significam os números e a órbita mostrados?",
+      "examples": ["O que é MOID?", "O que é excentricidade?", "Qual o diâmetro e o período deste asteroide?"],
+      "coverage": "Explica os campos NASA/JPL com unidades e valores do registro: elementos orbitais, época, diâmetro, H e MOID. Campos sem valor permanecem indisponíveis."
+    },
+    {
+      "id": "scene_and_scale",
+      "question": "O que estou vendo na simulação? Está em escala real?",
+      "examples": ["Como foco um asteroide?", "Os tamanhos são reais?", "A órbita mostra a posição de hoje?"],
+      "coverage": "Explica os corpos disponíveis, os controles, a escala didática, os modelos visuais artísticos e a propagação orbital aproximada do projeto."
+    },
+    {
+      "id": "official_labels_and_ml",
+      "question": "A classificação oficial ou a IA prevê uma colisão?",
+      "examples": ["O que quer dizer PHA oficial?", "O score é chance de impacto?", "Por que o painel ML está offline?"],
+      "coverage": "Separa rótulo PHA oficial, resultado de classificador experimental e score. Registra o modelo SBDB integrado e que PHA/score não são previsão de colisão."
+    }
+  ],
+  "documents": [
+    {
+      "id": "project_scope",
+      "topic": "projeto e escopo",
+      "keywords": ["projeto", "pha explorer", "observatorio", "escopo", "o que tem", "conteudo", "funciona", "catalogo", "banco"],
+      "content": "PHA & Explorer é um explorador visual educacional do Sol, da Terra e de asteroides oficialmente classificados como PHA pela NASA/JPL. A cena carrega até 32 asteroides reais do snapshot para a visualização. A base auxiliar local pode pesquisar os 2.554 registros preservados nas respostas da coleta SBDB de 26/11/2026. A base local usa os campos retornados naquela coleta; não é todo o conteúdo da SBDB nem uma consulta ao vivo. O modo demonstrativo de cinco exemplos é separado dos registros reais.",
+      "sources": ["README.md", "docs/SOURCES.md", "data/raw/collection.json"]
+    },
+    {
+      "id": "scene_contents",
+      "topic": "corpos na cena",
+      "keywords": ["sol", "terra", "planeta", "planetas", "corpos", "asteroides na cena", "mostrar", "visualizacao"],
+      "content": "A visualização principal representa o Sol, a Terra e os asteroides carregados no modo selecionado. O catálogo real da cena é limitado a até 32 PHAs. A interface também oferece um modo demonstrativo separado com cinco exemplos; exemplos simulados não devem ser confundidos com registros NASA/JPL. A cena não pretende representar todos os planetas, luas ou corpos do Sistema Solar.",
+      "sources": ["index.html", "js/celestialBodies.js", "js/asteroidCatalog.js"]
+    },
+    {
+      "id": "asteroid_basics",
+      "topic": "definição de asteroide",
+      "keywords": ["asteroide", "asteroides", "o que é um asteroide", "definição de asteroide", "corpo menor", "corpo rochoso", "corpo metálico", "sistema solar"],
+      "content": "Um asteroide é um corpo menor do Sistema Solar, geralmente rochoso ou metálico, que orbita o Sol. Ele é muito menor que um planeta e não produz luz própria; normalmente observamos a luz solar refletida por sua superfície. Asteroides têm tamanhos e formas variados e suas órbitas podem ser descritas por elementos orbitais. Esta é uma explicação introdutória; os dados numéricos dos objetos consultados vêm do snapshot local NASA/JPL.",
+      "sources": ["https://science.nasa.gov/solar-system/asteroids/"]
+    },
+    {
+      "id": "moon_basics",
+      "topic": "Lua",
+      "keywords": ["lua", "satélite natural", "satelite natural", "o que é a lua"],
+      "content": "A Lua é o satélite natural da Terra. Ela não produz luz própria; sua aparência brilhante vem da luz do Sol refletida por sua superfície. A gravidade da Lua contribui para as marés terrestres, e suas fases acontecem conforme muda a porção iluminada que vemos da Terra.",
+      "sources": ["https://science.nasa.gov/moon/"]
+    },
+    {
+      "id": "planet_basics",
+      "topic": "planetas",
+      "keywords": ["planeta", "planetas", "o que é um planeta", "planeta rochoso", "gigante gasoso"],
+      "content": "Um planeta é um corpo celeste que orbita uma estrela e, em geral, tem massa suficiente para assumir forma aproximadamente arredondada. No Sistema Solar há planetas rochosos, como a Terra e Marte, e planetas gigantes, como Júpiter e Saturno. Planetas não produzem luz própria; refletem a luz de sua estrela.",
+      "sources": ["https://science.nasa.gov/solar-system/planets/"]
+    },
+    {
+      "id": "comet_basics",
+      "topic": "cometas",
+      "keywords": ["cometa", "cometas", "o que é um cometa", "cauda do cometa", "nucleo cometario"],
+      "content": "Um cometa é um corpo menor composto principalmente de gelo, poeira e material rochoso que orbita o Sol. Quando se aproxima do Sol, o aquecimento libera gás e poeira, formando uma coma e, em certas condições, uma cauda que aponta aproximadamente para longe do Sol.",
+      "sources": ["https://science.nasa.gov/solar-system/comets/"]
+    },
+    {
+      "id": "star_basics",
+      "topic": "estrelas",
+      "keywords": ["estrela", "estrelas", "o que é uma estrela", "fusão nuclear", "luz própria"],
+      "content": "Uma estrela é uma grande esfera de plasma mantida unida pela gravidade. Em seu interior, reações de fusão nuclear produzem energia, luz e calor. O Sol é a estrela mais próxima da Terra e serve como referência para compreender outras estrelas.",
+      "sources": ["https://science.nasa.gov/universe/stars/"]
+    },
+    {
+      "id": "galaxy_basics",
+      "topic": "galáxias",
+      "keywords": ["galaxia", "galáxia", "galaxias", "via lactea", "via láctea", "o que é uma galáxia"],
+      "content": "Uma galáxia é um enorme sistema de estrelas, gás, poeira, matéria escura e outros objetos unidos pela gravidade. A Via Láctea é a galáxia que abriga o Sistema Solar. Galáxias podem ter diferentes formas e interagir ou se fundir ao longo de escalas de tempo muito grandes.",
+      "sources": ["https://science.nasa.gov/universe/galaxies/"]
+    },
+    {
+      "id": "black_hole_basics",
+      "topic": "buracos negros",
+      "keywords": ["buraco negro", "buracos negros", "horizonte de eventos", "singularidade", "o que é um buraco negro"],
+      "content": "Um buraco negro é uma região do espaço-tempo cuja gravidade é tão intensa que, depois do horizonte de eventos, nada consegue escapar, nem mesmo a luz. Ele não é um aspirador cósmico: objetos só são capturados se passarem suficientemente perto. Buracos negros podem se formar, por exemplo, após o colapso de estrelas muito massivas, e são estudados pela matéria e pela luz ao seu redor.",
+      "sources": ["https://science.nasa.gov/universe/black-holes/"]
+    },
+    {
+      "id": "simulation_and_scale",
+      "topic": "simulação e escala",
+      "keywords": ["escala", "tamanho visual", "distancia", "orbita", "simulacao", "posicao atual", "tempo real", "movimento", "kepler", "3d"],
+      "content": "A escala visual é comprimida e didática; a Terra e os asteroides podem ter tamanhos visuais ampliados. Formas, cores, texturas e rotações dos asteroides são ilustrativas, não fotografias nem dimensões renderizadas em escala. A posição orbital é propagada aproximadamente a partir dos elementos NASA/JPL com um modelo Kepleriano de dois corpos. A simulação não é efeméride operacional, não atualiza posições em tempo real e não calcula uma aproximação futura.",
+      "sources": ["index.html", "js/celestialBodies.js", "js/orbitalMechanics.js", "docs/SOURCES.md"]
+    },
+    {
+      "id": "controls",
+      "topic": "controles e navegação",
+      "keywords": ["como usar", "controles", "girar", "camera", "zoom", "selecionar", "focar", "pausar", "velocidade", "teclado"],
+      "content": "Na cena, arraste para orbitar a câmera e use a roda do mouse ou pinça para ajustar o zoom. Selecione um corpo clicando na cena ou usando o seletor de objetos; use o comando de foco para aproximar a câmera do objeto selecionado. Os controles permitem pausar a animação, alterar a velocidade e ligar/desligar órbitas, rótulos, marcadores e rotação automática. Os controles da interface são didáticos e não mudam os dados NASA/JPL.",
+      "sources": ["index.html", "js/ui.js", "js/interactions.js", "js/camera.js"]
+    },
+    {
+      "id": "pha_definition",
+      "topic": "classificação PHA",
+      "keywords": ["pha", "potencialmente perigoso", "classificacao", "rotulo oficial", "neo", "impacto", "colisao"],
+      "content": "PHA significa asteroide potencialmente perigoso. A documentação do projeto registra o critério CNEOS de MOID menor ou igual a 0,05 UA e magnitude absoluta H menor ou igual a 22. O projeto preserva o rótulo oficial publicado pela NASA/JPL. PHA é uma categoria de monitoramento baseada em critérios orbitais e de brilho; não significa que uma colisão esteja prevista.",
+      "sources": ["docs/SOURCES.md", "https://cneos.jpl.nasa.gov/glossary/PHA.html"]
+    },
+    {
+      "id": "moid_interpretation",
+      "topic": "MOID e proximidade",
+      "keywords": ["moid", "distancia minima", "perto da terra", "aproximacao", "mais perigoso", "risco", "colisao"],
+      "content": "MOID é a distância mínima geométrica entre a órbita de um asteroide e a órbita da Terra, expressa em UA. Ela não indica quando os corpos chegarão à região de menor distância, não é a distância atual e não é uma probabilidade de colisão. O projeto não calcula risco individual, data de aproximação futura, energia de impacto ou danos. Uma ordenação por menor MOID deve ser chamada somente de lista por MOID.",
+      "sources": ["docs/SOURCES.md", "README.md", "https://ssd.jpl.nasa.gov/doc/sbdb.html"]
+    },
+    {
+      "id": "orbit_dictionary",
+      "topic": "glossário de órbita e campos SBDB",
+      "keywords": ["a", "e", "i", "om", "w", "ma", "q", "per", "epoch", "epoca", "excentricidade", "inclinacao", "perihelio", "periodo", "elementos orbitais", "unidades"],
+      "content": "Glossário dos campos da consulta local NASA/JPL SBDB: e é a excentricidade da órbita, uma medida sem unidade (adimensional); a é semieixo maior em UA; i é inclinação orbital em graus; om é longitude do nodo ascendente em graus; w é argumento do periélio em graus; ma é anomalia média na época em graus; q é distância de periélio em UA; per é período orbital em dias. epoch é a época dos elementos, em dia juliano TDB; equinox identifica o referencial informado. diameter é diâmetro em quilômetros; H é magnitude absoluta, não diâmetro; MOID é distância orbital mínima em UA. A, q e MOID não são a distância atual do asteroide à Terra. Um valor nulo significa que o campo não foi disponibilizado nesta consulta.",
+      "sources": ["docs/SOURCES.md", "scripts/collect_catalog.py", "https://ssd-api.jpl.nasa.gov/doc/sbdb_query.html"]
+    },
+    {
+      "id": "identity_fields",
+      "topic": "nomes e identificadores",
+      "keywords": ["nome", "nome comum", "designacao", "designação", "p designation", "designacao provisoria", "spk id", "spkid", "id", "numero"],
+      "content": "O nome completo vem de full_name; pdes fornece a designação do objeto; spkid é o identificador SPK da NASA/JPL. A designação provisória, quando aparece no full_name ou pdes, pode ser pesquisada também. Exemplos do snapshot: ‘1566 Icarus (1949 MA)’ tem designation 1566 e SPK ID 20001566; ‘(1999 XK136)’ é uma designação provisória exibida como nome. Esta base não inventa aliases que não estejam nos registros coletados.",
+      "sources": ["scripts/collect_catalog.py", "data/raw/collection.json", "https://ssd-api.jpl.nasa.gov/doc/sbdb_query.html"]
+    },
+    {
+      "id": "source_and_date",
+      "topic": "fonte, data e cobertura",
+      "keywords": ["fonte", "nasa", "jpl", "sbdb", "atualizado", "atualizacao", "data", "snapshot", "cobertura", "catalogo completo"],
+      "content": "A base local foi gerada das três respostas paginadas preservadas da NASA/JPL SBDB, obtidas em 26/11/2026. O conteúdo representa um snapshot, não dados atuais em tempo real. A coleta pediu os campos spkid, full_name, pdes, kind, neo, pha, epoch, equinox, e, a, i, om, w, ma, q, per, diameter, H e moid. A base auxiliar inclui os 2.554 registros recebidos nessas páginas; a visualização continua limitada à seleção de até 32. O catálogo global NASA/JPL pode ser maior e mudar depois da data da coleta.",
+      "sources": ["data/raw/collection.json", "docs/SOURCES.md", "https://ssd-api.jpl.nasa.gov/doc/sbdb_query.html"]
+    },
+    {
+      "id": "missing_data",
+      "topic": "dados não disponíveis",
+      "keywords": ["indisponivel", "ausente", "null", "nao tem dado", "nao informado", "distancia atual", "velocidade", "aproximacao futura"],
+      "content": "A coleta local contém apenas os campos pedidos à SBDB e preserva nulos. Quando diâmetro, MOID, H, ou um elemento orbital está null, a resposta correta é ‘não disponível neste snapshot’. A consulta local não traz distância atual, distância de próxima aproximação ou velocidade para cada objeto. A órbita desenhada não preenche esses campos ausentes.",
+      "sources": ["scripts/collect_catalog.py", "docs/SOURCES.md", "data/raw/collection.json"]
+    },
+    {
+      "id": "ml_status",
+      "topic": "classificação ML e score",
+      "keywords": ["ml", "modelo", "machine learning", "ia", "classificador", "predicao", "previsao", "score", "acuracia", "offline", "champion"],
+      "content": "A API ML foi planejada para classificar um rótulo PHA oficial com oito elementos orbitais. O modelo sbdb-reconstructed-v1 foi treinado com rótulos oficiais da SBDB, é carregado por hash e /predict executa inferência real quando o artefato está íntegro. A saída ML, quando houver uma implantação externa válida, é uma classe experimental e não substitui o rótulo oficial. Score só pode ser exibido quando vier de predict_proba do modelo; não é probabilidade de impacto, dano ou colisão. O Ollama alimenta o chat local e não altera o classificador SBDB da API ML.",
+      "sources": ["README.md", "docs/API_CONTRACT.md", "backend/registry.json"]
+    },
+    {
+      "id": "ollama_modes",
+      "topic": "Ollama e execução local",
+      "keywords": ["ollama", "chat", "assistente", "backend", "flask", "run offline", "servidor", "modelo local", "porta"],
+      "content": "O navegador envia perguntas ao backend Flask pela rota /api/assistant; o backend conversa com Ollama em http://127.0.0.1:11434 quando o modelo está configurado. O modo de servidor estático run-offline serve o build da cena, mas não inicia Flask e por isso não fornece o chat. Para chat local, é preciso iniciar o backend Flask e o frontend Vite; /api/assistant/health informa se o modelo configurado responde. Sem Ollama, o backend pode responder apenas pelos caminhos determinísticos locais.",
+      "sources": ["QUICKSTART-OFFLINE.md", "README.md", "backend/app.py", "vite.config.js"]
+    },
+    {
+      "id": "sun_reference",
+      "topic": "Sol",
+      "keywords": ["sol", "estrela", "g2v", "diametro do sol", "sol central"],
+      "content": "O Sol é a estrela no centro do Sistema Solar. Sua gravidade mantém os planetas em órbita e a energia produzida em seu interior fornece luz e calor. O projeto identifica o Sol como uma estrela G2V. A referência NASA consultada pelo assistente informa diâmetro aproximado de 1.392.700 km e idade aproximada de 4,6 bilhões de anos.",
+      "sources": ["js/celestialBodies.js", "https://science.nasa.gov/sun/"]
+    },
+    {
+      "id": "earth_reference",
+      "topic": "Terra",
+      "keywords": ["terra", "planeta terra", "earth", "diametro da terra", "distancia da terra ao sol"],
+      "content": "A Terra é um planeta rochoso e o terceiro a partir do Sol. O projeto mostra a Terra com escala visual ampliada. A referência NASA usada pelo assistente informa diâmetro médio aproximado de 12.742 km, distância média do Sol de 1 UA e período orbital aproximado de 365,256 dias.",
+      "sources": ["js/celestialBodies.js", "https://science.nasa.gov/earth/"]
+    }
+  ]
+}

@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#050914" />
+    <meta name="description" content="Explore o Sol, a Terra e 32 asteroides reais PHA NASA/JPL com órbitas auditáveis e classificação orbital experimental por ML." />
+    <script>
+      (function () {
+        var theme = 'dark';
+        try { var saved = localStorage.getItem('pha-explorer-theme'); if (saved === 'light' || saved === 'dark') theme = saved; } catch (error) {}
+        document.documentElement.dataset.theme = theme;
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', theme === 'light' ? '#F4F8FF' : '#050914');
+      })();
+    </script>
+    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+    <link rel="stylesheet" href="/css/style.css" />
+    <title>PHA & Explorer</title>
+  </head>
+  <body>
+    <div id="loading-screen" class="loading-screen" role="status" aria-live="polite">
+      <div class="loading-orb" aria-hidden="true"></div>
+      <p class="eyebrow">OBSERVATÓRIO DIGITAL</p>
+      <p id="loading-label">Inicializando campo estelar…</p>
+      <div class="loading-track" aria-hidden="true"><span></span></div>
+    </div>
+
+    <div id="app" class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="PHA & Explorer, visão geral">
+          <span class="brand-mark" aria-hidden="true"><i></i><b></b></span>
+          <span>
+            <span class="eyebrow">OBSERVATÓRIO DIGITAL</span>
+            <strong>PHA <em>&amp;</em> EXPLORER</strong>
+          </span>
+        </a>
+        <div class="topbar-actions">
+          <div class="assistant-user-wrap">
+            <button id="assistant-user-button" class="assistant-user-trigger" type="button" hidden aria-expanded="false" aria-controls="assistant-user-menu"></button>
+            <div id="assistant-user-menu" class="assistant-user-menu" hidden>
+              <button id="assistant-logout" class="assistant-logout" type="button">SAIR</button>
+            </div>
+          </div>
+          <button id="assistant-button" class="assistant-trigger" type="button" aria-expanded="false" aria-controls="assistant-panel"><span aria-hidden="true">✦</span> ASSISTENTE</button>
+          <button id="theme-switch" class="theme-switch" type="button" role="switch" aria-checked="true" aria-label="Modo escuro" title="Ativar modo claro">
+            <span class="theme-switch-knob" aria-hidden="true">
+              <svg class="theme-switch-icon theme-switch-sun" viewBox="0 0 24 24" focusable="false">
+                <defs><radialGradient id="ts-sun-glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FFE58A" stop-opacity=".85"/><stop offset="1" stop-color="#FFE58A" stop-opacity="0"/></radialGradient></defs>
+                <circle cx="11" cy="10" r="10" fill="url(#ts-sun-glow)"/>
+                <g stroke="#FFD75E" stroke-width="1.5" stroke-linecap="round">
+                  <line x1="11" y1="1.6" x2="11" y2="3.3"/><line x1="11" y1="16.7" x2="11" y2="18.4"/>
+                  <line x1="2.6" y1="10" x2="4.3" y2="10"/><line x1="17.7" y1="10" x2="19.4" y2="10"/>
+                  <line x1="5.1" y1="4.1" x2="6.3" y2="5.3"/><line x1="15.7" y1="14.7" x2="16.9" y2="15.9"/>
+                  <line x1="5.1" y1="15.9" x2="6.3" y2="14.7"/><line x1="15.7" y1="5.3" x2="16.9" y2="4.1"/>
+                </g>
+                <circle cx="11" cy="10" r="5" fill="#FFD75E"/>
+                <g fill="#FFFFFF">
+                  <ellipse cx="13" cy="17.6" rx="3.6" ry="1.6"/><ellipse cx="17" cy="16.7" rx="2.6" ry="1.3"/><ellipse cx="9.2" cy="16.9" rx="2.4" ry="1.2"/>
+                </g>
+              </svg>
+              <svg class="theme-switch-icon theme-switch-moon" viewBox="0 0 24 24" focusable="false">
+                <defs><radialGradient id="ts-moon-glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#DCE6F7" stop-opacity=".5"/><stop offset="1" stop-color="#DCE6F7" stop-opacity="0"/></radialGradient></defs>
+                <circle cx="12" cy="9.5" r="9.5" fill="url(#ts-moon-glow)"/>
+                <circle cx="12" cy="9.5" r="5.6" fill="#EEF3FB"/>
+                <g fill="#B9C6DA">
+                  <circle cx="10.4" cy="7.6" r="1.15"/><circle cx="13.8" cy="9" r=".9"/><circle cx="11.6" cy="11" r="1.3"/><circle cx="14.2" cy="11.8" r=".55"/><circle cx="9.4" cy="10.3" r=".5"/>
+                </g>
+                <g fill="#F3F7FF">
+                  <ellipse cx="13" cy="17.7" rx="3.8" ry="1.7"/><ellipse cx="17.4" cy="16.9" rx="2.6" ry="1.3"/><ellipse cx="9" cy="17.1" rx="2.4" ry="1.2"/>
+                </g>
+              </svg>
+            </span>
+          </button>
+          <button id="legend-button" class="icon-button" type="button" aria-expanded="false" aria-controls="legend-panel" aria-label="Abrir legenda" title="Legenda">
+            <span class="icon icon-info" aria-hidden="true">i</span>
+          </button>
+        </div>
+      </header>
+
+      <dialog id="assistant-auth-dialog" class="assistant-auth-dialog" aria-labelledby="assistant-auth-title">
+        <div class="assistant-auth-shell">
+          <div class="assistant-auth-header">
+            <div><h2 id="assistant-auth-title">Entrar no assistente</h2></div>
+            <button id="assistant-auth-close" class="close-button" type="button" aria-label="Fechar acesso">×</button>
+          </div>
+          <div class="assistant-auth-tabs" role="tablist" aria-label="Acesso ao assistente">
+            <button id="assistant-login-tab" class="assistant-auth-tab is-active" type="button" role="tab" aria-selected="true">ENTRAR</button>
+            <button id="assistant-register-tab" class="assistant-auth-tab" type="button" role="tab" aria-selected="false">CRIAR CONTA</button>
+          </div>
+          <form id="assistant-login-form" class="assistant-auth-form">
+            <label for="assistant-login-identifier">E-mail ou usuário</label>
+            <input id="assistant-login-identifier" name="identifier" type="text" autocomplete="username" value="admin" required />
+            <label for="assistant-login-password">Senha</label>
+            <input id="assistant-login-password" name="password" type="password" autocomplete="current-password" value="123456" required />
+            <button class="focus-button" type="submit">ENTRAR NO ASSISTENTE</button>
+          </form>
+          <form id="assistant-register-form" class="assistant-auth-form" hidden>
+            <label for="assistant-register-email">E-mail</label>
+            <input id="assistant-register-email" name="email" type="email" autocomplete="email" required />
+            <label for="assistant-register-username">Usuário</label>
+            <input id="assistant-register-username" name="username" type="text" minlength="3" autocomplete="username" required />
+            <label for="assistant-register-password">Senha</label>
+            <input id="assistant-register-password" name="password" type="password" minlength="6" autocomplete="new-password" required />
+            <button class="focus-button" type="submit">CRIAR CONTA</button>
+          </form>
+          <p id="assistant-auth-message" class="assistant-auth-message" role="status" aria-live="polite"></p>
+        </div>
+      </dialog>
+
+      <main class="explorer-layout">
+        <section id="viewport-panel" class="viewport-panel" aria-label="Cena 3D do observatório">
+          <div id="scene-container" class="scene-container">
+            <div class="scene-grid" aria-hidden="true"></div>
+            <div class="scene-vignette" aria-hidden="true"></div>
+            <div class="scene-topline">
+              <span class="scene-kicker">SIMULAÇÃO ORBITAL</span>
+              <span class="scene-coordinates">HELIOCÊNTRICO · ESCALA VISUAL</span>
+            </div>
+            <div class="catalog-toolbar">
+              <label for="catalog-mode" class="visually-hidden">Modo de catálogo</label>
+              <select id="catalog-mode" aria-label="Modo de catálogo"><option id="temporary-mode-option" value="temporary" hidden disabled>Temporária · solicitações</option><option value="real" selected>PHA oficiais · 32 reais</option><option value="demo">Demonstração separada · 5 exemplos</option></select>
+              <label for="object-picker" class="visually-hidden">Selecionar um corpo por nome</label>
+              <select id="object-picker" aria-label="Selecionar um corpo por nome"><option value="">Selecione um objeto</option></select>
+              <button id="dataset-button" class="glass-button" type="button" aria-haspopup="dialog">FONTE &amp; SNAPSHOT</button>
+            </div>
+            <div class="scientific-readout" aria-live="off"><strong id="catalog-count">Validando catálogo…</strong><span id="simulation-date"></span><small id="position-policy">Órbitas baseadas em elementos NASA/JPL. Posição propagada aproximada.</small><small id="temporary-scene-status" class="temporary-scene-status" hidden></small><button id="clear-temporary" class="clear-temporary-button" type="button" hidden>LIMPAR OBJETOS TEMPORÁRIOS</button></div>
+            <div id="temporary-loading" class="temporary-loading" role="status" aria-live="polite" aria-busy="true" hidden>
+              <div class="temporary-loading-title">PREPARANDO REPRESENTAÇÃO 3D</div>
+              <div class="temporary-loading-track" aria-hidden="true"><span class="temporary-loading-asteroid"></span><i></i></div>
+              <strong id="temporary-loading-label">Calculando órbita NASA/JPL…</strong>
+              <small>O asteroide será inserido na visão inicial da cena.</small>
+            </div>
+            <div class="scene-hint" id="scene-hint">
+              <span class="hint-key">DRAG</span> orbite <span class="hint-key">SCROLL</span> zoom <span class="hint-key">← →</span> selecione <span class="hint-key">F</span> foco
+            </div>
+            <div id="scene-labels" class="scene-labels" aria-hidden="true"></div>
+            <div id="webgl-fallback" class="webgl-fallback" hidden>
+              <span class="fallback-symbol">⌁</span>
+              <h2>WebGL indisponível</h2>
+              <p>Este dispositivo ou navegador não conseguiu iniciar a visualização 3D. Recarregue em um navegador moderno com aceleração gráfica habilitada.</p>
+              <button id="reload-app" class="glass-button" type="button">TENTAR NOVAMENTE</button>
+            </div>
+          </div>
+
+          <div class="viewport-actions">
+            <button id="reset-view" class="glass-button" type="button" aria-label="Voltar à visão inicial">
+              <span class="button-icon" aria-hidden="true">↺</span><span>VISÃO INICIAL</span>
+            </button>
+            <button id="toggle-panel" class="glass-button" type="button" aria-expanded="true" aria-controls="info-panel">
+              <span class="button-icon" aria-hidden="true">◫</span><span id="toggle-panel-label">RECOLHER PAINEL</span>
+            </button>
+          </div>
+
+          <div id="legend-panel" class="legend-panel" hidden>
+            <div class="legend-header"><span class="eyebrow">LEGENDA DE LEITURA</span><button id="close-legend" class="close-button" type="button" aria-label="Fechar legenda">×</button></div>
+            <div class="legend-grid">
+              <div><span class="legend-swatch sun-swatch"></span><strong>Sol</strong><small>estrela G2V</small></div>
+              <div><span class="legend-swatch earth-swatch"></span><strong>Terra</strong><small>corpo principal</small></div>
+              <div><span class="legend-swatch orbit-swatch"></span><strong>Órbita</strong><small>trajetória heliocêntrica</small></div>
+              <div><span class="legend-swatch neo-swatch"></span><strong>Asteroide</strong><small>identidade real; forma artística</small></div>
+            </div>
+            <p>Não está em escala. A identidade e os elementos dos32 PHAs são reais; forma, cor, tamanho e rotação visual são artísticos, não fotografias. NEOs não formam um cinturão ao redor da Terra. A propagação Kepleriana é aproximada e não é efeméride operacional. PHA oficial e predição ML são campos distintos; nenhum deles indica uma colisão prevista.</p>
+          </div>
+        </section>
+
+        <aside id="info-panel" class="info-panel" aria-label="Painel de informações do objeto selecionado">
+          <div class="panel-accent" aria-hidden="true"></div>
+          <div class="panel-header">
+            <div>
+              <span class="eyebrow">OBJETO SELECIONADO</span>
+              <h1 id="selected-name">Visão geral</h1>
+            </div>
+            <button id="close-panel" class="close-button" type="button" aria-label="Recolher painel de informações">×</button>
+          </div>
+          <div id="object-class" class="object-class"><span class="class-dot"></span><span>SELECIONE UM CORPO NA CENA</span></div>
+          <p id="selected-description" class="panel-description">Clique no Sol, na Terra ou em um NEO para abrir uma leitura contextual. Use arraste para orbitar a câmera e a roda do mouse para ajustar a escala visual.</p>
+          <button id="focus-object" class="focus-button" type="button" disabled><span aria-hidden="true">⊙</span> FOCAR OBJETO</button>
+          <div id="object-details" class="object-details" aria-live="polite">
+            <div class="detail-card empty-detail"><span class="detail-label">STATUS</span><strong>AGUARDANDO SELEÇÃO</strong><small>Raycasting ativo na cena 3D</small></div>
+          </div>
+          <div id="object-source" class="object-source" hidden></div>
+          <section id="ml-section" class="ml-section" aria-labelledby="ml-heading" hidden>
+            <h2 id="ml-heading">CLASSIFICAÇÃO ORBITAL ASSISTIDA POR ML</h2>
+            <div id="ml-state" class="ml-state" role="status" aria-live="polite" aria-atomic="true"></div>
+            <div id="ml-details" class="ml-details"></div>
+            <button id="ml-analyze" class="focus-button" type="button">ANALISAR ELEMENTOS ORBITAIS</button>
+            <p class="ml-warning">ML classifica padrões do rótulo PHA. Não representa probabilidade de impacto nem previsão de colisão ou danos.</p>
+          </section>
+          <div class="panel-footnote"><span class="footnote-mark">!</span><span>Escala comprimida; modelos 3D artísticos. Dados NASA/JPL são um snapshot datado, não posições em tempo real.</span></div>
+        </aside>
+      <section id="assistant-panel" class="assistant-panel" hidden aria-labelledby="assistant-title">
+        <div class="assistant-header"><div><span class="eyebrow">OBSERVATÓRIO DIGITAL</span><h2 id="assistant-title">Assistente do Observatório</h2><span id="assistant-status" class="assistant-status" data-state="ollama" aria-label="Agente Ollama"><span class="live-dot" aria-hidden="true"></span>Ollama</span></div><div class="assistant-header-actions"><button class="close-button" type="button" data-assistant-close aria-label="Fechar assistente">×</button></div></div>
+                <div id="assistant-messages" class="assistant-messages" aria-live="polite"></div>
+        <div class="assistant-suggestions" hidden aria-label="Pergunta sugerida"><div class="assistant-suggestion-heading"><span class="eyebrow">PERGUNTA SUGERIDA</span><span class="assistant-suggestion-category" data-assistant-suggestion-category>ÓRBITA</span></div><button class="assistant-suggestion-question" type="button" data-assistant-suggestion-question>O que é MOID e por que esse campo é importante?</button><button class="assistant-suggestion-another" type="button" data-assistant-suggestion-another>OUTRA PERGUNTA <span aria-hidden="true">↻</span></button></div>
+<form id="assistant-form" class="assistant-form"><label class="visually-hidden" for="assistant-input">Pergunte ao assistente</label><input id="assistant-input" maxlength="4000" autocomplete="off" placeholder="Nome, designação, SPK ID ou pergunta…" /><button class="focus-button" type="submit">ENVIAR</button><div class="assistant-actions"><button class="assistant-cancel" type="button" data-assistant-cancel disabled>PARAR</button><button class="assistant-suggestions-toggle" type="button" data-assistant-suggestions-toggle aria-expanded="false">SUGESTÕES</button><button class="assistant-reset" type="button" data-assistant-reset disabled>RESETAR CONVERSA</button></div></form>
+              </section>
+      </main>
+
+      <section class="control-dock" aria-label="Controles da simulação">
+        <div class="dock-status">
+          <span class="eyebrow">CONTROLES DE SIMULAÇÃO</span>
+          <span id="simulation-state" class="simulation-state"><span class="state-dot"></span> EM EXECUÇÃO</span>
+        </div>
+        <div class="dock-controls">
+          <button id="pause-toggle" class="pause-button" type="button" aria-pressed="false" aria-label="Pausar simulação"><span id="pause-icon" aria-hidden="true">Ⅱ</span><span id="pause-label">PAUSAR</span></button>
+          <label class="speed-control" for="speed-slider"><span>VELOCIDADE</span><output id="speed-output" for="speed-slider">1.0×</output><input id="speed-slider" type="range" min="0" max="2" step="0.5" value="1" /></label>
+          <div class="toggle-group" aria-label="Camadas visuais">
+            <button class="toggle-button is-active" type="button" data-toggle="orbits" aria-pressed="true"><span class="toggle-glyph orbit-glyph" aria-hidden="true">⌒</span> ÓRBITAS</button>
+            <button class="toggle-button is-active" type="button" data-toggle="labels" aria-pressed="true"><span class="toggle-glyph" aria-hidden="true">T</span> RÓTULOS</button>
+            <button class="toggle-button is-active" type="button" data-toggle="markers" aria-pressed="true"><span class="toggle-glyph" aria-hidden="true">✦</span> MARCADORES</button>
+            <button class="toggle-button" type="button" data-toggle="autoRotate" aria-pressed="false"><span class="toggle-glyph" aria-hidden="true">⟳</span> AUTO CÂMERA</button>
+          </div>
+        </div>
+      </section>
+
+      <footer class="site-footer"><span>PHA &amp; EXPLORER</span><span>•</span><span>ESCALA DIDÁTICA · CLASSIFICAÇÃO NÃO É IMPACTO</span><span class="footer-source">NASA/JPL SBDB · snapshot auditável</span></footer>
+    </div>
+    <dialog id="dataset-dialog" aria-labelledby="dataset-title">
+      <div class="legend-header"><h2 id="dataset-title">Fonte &amp; seleção auditável</h2><button id="close-dataset" class="close-button" type="button" aria-label="Fechar metadados">×</button></div>
+      <div id="dataset-content"></div>
+      <p><a href="./data/asteroids.snapshot.json" download>Baixar snapshot dos32 objetos</a> · <a href="./data/asteroids.manifest.json" download>Baixar manifesto de seleção</a></p>
+      <p class="ml-warning">PHA é uma classificação orbital oficial. O modelo experimental não prevê impacto. O modelo SBDB integrado é experimental e não prevê impacto; dados reais não transformam a saída em risco operacional.</p>
+    </dialog>
+    <script type="module" src="/js/main.js"></script>
+  </body>
+</html>
