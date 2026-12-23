@@ -135,7 +135,7 @@ def train(x: np.ndarray, y: np.ndarray, out: Path, manifest: dict) -> dict:
     metadata = {
         "sha256": model_hash, "sklearn_version": __import__("sklearn").__version__, "feature_order": FEATURES,
         "model_version": "sbdb-reconstructed-v1", "model_name": "HistGradientBoostingClassifier reconstructed from NASA/JPL SBDB",
-        "scope": "classification_of_official_pha_label", "threshold": None,
+        "scope": "classification_of_official_pha_label", "threshold": 0.5,
         "provenance": {"source": "NASA/JPL SBDB Query API", "source_manifest": manifest, "label_field": "pha", "selection": "kind in {an,au}, neo=Y, pha in {Y,N}, finite supported orbital features", "split": "stratified random_state=42, test_size=0.20", "warning": "This is a project-trained model for educational PHA-label classification."},
         "dataset": {"rows": int(len(x)), "pha": int(y.sum()), "non_pha": int((y == 0).sum())}, "metrics": metrics,
         "trained_at": datetime.now(timezone.utc).isoformat(),

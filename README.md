@@ -1,6 +1,6 @@
 # PHA & Explorer — Asteroid Impact Intelligence
 
-Adaptação do projeto existente em Three.js para explorar o Sol, a Terra e **32 asteroides reais oficialmente classificados como PHA pela NASA/JPL**, com órbitas individualizadas, catálogo auditável, painel de classificação orbital assistida por ML e API Flask integrada ao modelo treinado neste projeto. A identidade visual, os controles 3D e os cinco exemplos demonstrativos anteriores foram preservados.
+Adaptação do projeto existente em Three.js para explorar o Sol, a Terra e **32 asteroides reais oficialmente classificados como PHA pela NASA/JPL**, com órbitas individualizadas, catálogo auditável, painel de classificação orbital assistida por ML e API Flask integrada ao modelo treinado neste projeto. A identidade visual e os controles 3D foram preservados.
 
 **Modelo de IA:** o projeto inclui `sbdb-reconstructed-v1`, um `HistGradientBoostingClassifier` treinado com rótulos oficiais da NASA/JPL SBDB. Ele é um modelo reproduzível desta entrega, não o binário histórico descrito no documento de referência. O artefato, metadados, hashes, conjunto de treinamento e métricas estão no projeto; a API inicia com o modelo carregado por padrão.
 
@@ -47,11 +47,35 @@ Reinicie o Vite. Seu proxy encaminha `/api/ml/health` e `/api/ml/predict` para F
 
 Para uma API externa, configure `VITE_ML_API_URL=https://seu-host/caminho-base`, sem incluir `/predict`, e gere novamente o build. O serviço precisa expor `/health` e `/predict` sob essa base e autorizar explicitamente a origem do frontend. HTTP é aceito pelo cliente somente para localhost. **Variáveis `VITE_*` são públicas; não coloque tokens ou segredos nelas.**
 
+## Publicação online (Vercel)
+
+O site publicado em **https://pha-explorer.vercel.app** usa o build de produção com o `.env.production` versionado:
+
+```dotenv
+VITE_ML_API_URL=/api/ml
+```
+
+Assim o painel **CLASSIFICAÇÃO ORBITAL ASSISTIDA POR ML** chama a API ML na mesma origem, sem depender de Flask local:
+
+```text
+GET  https://pha-explorer.vercel.app/api/ml/health
+POST https://pha-explorer.vercel.app/api/ml/predict
+```
+
+As funções Python da Vercel estão em `api/ml/health.py` e `api/ml/predict.py`. Elas usam `backend/ml_serverless_runtime.py`, que executa em Python puro as árvores exportadas em `backend/serverless/pha-sbdb-reconstructed-v1.trees.json` (SHA-256 fixado no runtime e conferido antes do uso). O JSON é gerado do artefato `pha-sbdb-reconstructed-v1.joblib` verificado por `scripts/export_serverless_model.py`; o runtime não instala scikit-learn/numpy na Vercel e reproduz `prediction` e `score` probabilístico do Flask. Para regerar e verificar localmente:
+
+```bash
+pnpm ml:export
+pnpm ml:verify
+```
+
+O runtime aplica o mesmo contrato de validação, limite de 16 KiB, CORS restrito (`ALLOWED_ORIGINS` padrão `http://localhost:3000` mais a própria origem do site), rate limit por instância e respostas JSON de erro. O `health` retorna `status: ok`, `model_loaded: true`, `available: true`, `model_available: true` e `model_version: sbdb-reconstructed-v1`. O `predict` retorna também `model_name`, `threshold` (0.5, metadado informativo), `score` e `inference_timestamp`, preenchendo a lista do painel ML que antes exibia “não disponível”.
+
 ## Modelo e integridade do artefato
 
 Consulte [backend/README.md](backend/README.md) e [docs/API_CONTRACT.md](docs/API_CONTRACT.md). O artefato padrão está em `backend/models/` e os pins estão no `backend/.env.example` e no `backend/registry.json`. O backend não carrega dotenv automaticamente: exporte variáveis do ambiente de Gunicorn ou use `create_app(config)` para trocar o artefato.
 
-O JSON de metadados declara o SHA-256 do artefato, versão exata de scikit-learn, ordem `e,a,i,om,w,ma,q,per`, nome, versão, fonte, divisão de treino/teste e métricas. Modelo/hash/metadados incompatíveis deixam health degradado. Nunca altere os metadados para fingir compatibilidade.
+O JSON de metadados declara o SHA-256 do artefato, versão exata de scikit-learn, ordem `e,a,i,om,w,ma,q,per`, nome, versão, fonte, divisão de treino/teste, métricas e o limiar informativo `threshold: 0.5` (o estimador atribui PHA quando a probabilidade de PHA supera 0,5; o threshold não altera o score nem é aplicado pelo backend). Modelo/hash/metadados incompatíveis deixam health degradado. Nunca altere os metadados para fingir compatibilidade.
 
 `joblib`/pickle pode executar código ao desserializar. Use somente arquivos de operador confiável, em caminhos protegidos, com hashes obtidos fora de banda. Não existe upload de modelo. CORS exige origens explícitas; o limitador é por IP de conexão, em memória por processo. O deadline limita a espera, não interrompe à força uma chamada Python já bloqueada. A implantação com vários workers ou proxy exige rate limit compartilhado e confiança de proxy configurados na infraestrutura.
 
@@ -63,7 +87,7 @@ Coleta real em **26/11/2026**, finalizada às **19:21:43 UTC**, via [NASA/JPL SB
 sha256:0ceaf201c239ae31c76f98f9fc82478ef138357cfc2598a1048f9c84ba7dcdd7
 ```
 
-`public/data/asteroids.snapshot.json` contém somente os 32 objetos; `public/data/asteroids.manifest.json` registra consultas, filtros, IDs, unidades, épocas, contagens e descartes. `data/raw/` guarda três respostas paginadas originais e seus hashes para auditoria. `data/snapshot/` é a cópia embutida usada se a leitura dos arquivos locais falhar. O modo demonstrativo fica separado em `js/asteroidData.js` e nunca completa artificialmente um catálogo real insuficiente.
+`public/data/asteroids.snapshot.json` contém somente os 32 objetos; `public/data/asteroids.manifest.json` registra consultas, filtros, IDs, unidades, épocas, contagens e descartes. `data/raw/` guarda três respostas paginadas originais e seus hashes para auditoria. `data/snapshot/` é a cópia embutida usada se a leitura dos arquivos locais falhar. O catálogo contém somente PHAs reais; nenhum registro não real completa um catálogo insuficiente.
 
 ```bash
 # Sem rede: conferir bytes, IDs, fontes, épocas e reproduzir a seleção

@@ -14,7 +14,7 @@
   "model_version": "sbdb-reconstructed-v1",
   "model_name": "HistGradientBoostingClassifier reconstructed from NASA/JPL SBDB",
   "scope": "classification_of_official_pha_label",
-  "threshold": null,
+  "threshold": 0.5,
   "provenance": {
     "source": "NASA/JPL SBDB Query API",
     "source_manifest": {

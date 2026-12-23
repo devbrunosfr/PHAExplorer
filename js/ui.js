@@ -63,7 +63,7 @@ export function createUI(callbacks) {
       const mlAvailable = mlAvailability.status === 'success' && mlAvailability.data?.available === true;
       const mlValue = mlAvailable ? 'Disponível' : mlAvailability.status === 'loading' ? 'Verificando…' : 'Não disponível';
       const mlNote = mlAvailable ? `Modelo ${mlAvailability.data.model_version || 'carregado'}` : mlAvailability.status === 'loading' ? 'Consultando o serviço de classificação' : mlAvailability.reason || 'API ou modelo não respondeu como disponível';
-      $('#object-details').innerHTML = cards([['CATÁLOGO', currentCatalog?.mode === 'demonstration' ? 'Demonstração separada' : 'NASA/JPL SBDB'], ['ML', mlValue, mlNote]]);
+      $('#object-details').innerHTML = cards([['CATÁLOGO', 'NASA/JPL SBDB'], ['ML', mlValue, mlNote]]);
       $('#focus-object').disabled = true;
       picker.value = '';
       return;
@@ -106,12 +106,8 @@ export function createUI(callbacks) {
     const initial = new Option('Selecione um objeto', '');
     picker.add(initial);
     for (const body of bodies) picker.add(new Option(body.userData.info.name, body.name));
-    $('#catalog-count').textContent = catalog.mode === 'real'
-      ? `${catalog.objects.length}/32 PHA OFICIAIS · NASA/JPL`
-      : `${catalog.objects.length} EXEMPLOS SIMULADOS · MODO SEPARADO`;
-    $('#position-policy').textContent = catalog.mode === 'real'
-      ? 'Órbitas: elementos reais · posição Kepleriana aproximada · não é efeméride operacional'
-      : 'Órbitas e posições demonstrativas · objetos fictícios · ML não aplicável';
+    $('#catalog-count').textContent = `${catalog.objects.length}/32 PHA OFICIAIS · NASA/JPL`;
+    $('#position-policy').textContent = 'Órbitas: elementos reais · posição Kepleriana aproximada · não é efeméride operacional';
     const d = catalog.dataset;
     const rows = [
       ['MODO', d.selectionMode], ['ORIGEM', catalog.origin], ['CONTAGEM', `${d.returnedCount}/${d.requestedCount} reais`],
@@ -119,7 +115,7 @@ export function createUI(callbacks) {
       ['DESCARTADOS', d.discardedCount ?? 'não disponível'], ['CONSULTA', fmtDate(d.retrievedAt)],
       ['HASH DO SNAPSHOT', d.snapshotHash || 'não aplicável'],
     ];
-    $('#dataset-content').innerHTML = cards(rows) + `<p>${escapeText(catalog.warning || d.insufficientReason || 'Snapshot real validado. Seleção numérica crescente por SPK ID; nunca se completa insuficiência com fictícios.')}</p><h3>IDs oficiais finais</h3><p class="dataset-ids">${escapeText((d.finalIds || []).join(' · ') || 'Não aplicável ao modo demonstrativo')}</p><p>Fonte: <a href="${escapeText(safeExternalUrl('https://ssd-api.jpl.nasa.gov/doc/sbdb_query.html'))}" target="_blank" rel="noopener noreferrer">NASA/JPL SBDB Query API</a>. Razões de descarte e consultas paginadas estão no manifesto.</p>`;
+    $('#dataset-content').innerHTML = cards(rows) + `<p>${escapeText(catalog.warning || d.insufficientReason || 'Snapshot real validado. Seleção numérica crescente por SPK ID; nenhum outro objeto é acrescentado.')}</p><h3>IDs oficiais finais</h3><p class="dataset-ids">${escapeText((d.finalIds || []).join(' · '))}</p><p>Fonte: <a href="${escapeText(safeExternalUrl('https://ssd-api.jpl.nasa.gov/doc/sbdb_query.html'))}" target="_blank" rel="noopener noreferrer">NASA/JPL SBDB Query API</a>. Razões de descarte e consultas paginadas estão no manifesto.</p>`;
     updateSelection(null);
   }
 

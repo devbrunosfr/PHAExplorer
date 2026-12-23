@@ -1,0 +1,13 @@
+﻿Modelo: sbdb-reconstructed-v1 ┬À HistGradientBoostingClassifier reconstructed from NASA/JPL SBDB ┬À threshold=0.5
+Health: OK
+Snapshot: 32 objetos ┬À mismatches=0 ┬À max_diff=1.11e-16
+Predi├º├úo de exemplo: 0 ┬À score=0.946061
+Valida├º├úo: json inv├ílido ÔåÆ 400 invalid_json
+Valida├º├úo: NaN rejeitado ÔåÆ 400 invalid_json
+Valida├º├úo: Content-Type inv├ílido ÔåÆ 400 invalid_content_type
+Valida├º├úo: chave extra ÔåÆ 400 invalid_payload
+Valida├º├úo: booleano rejeitado ÔåÆ 400 invalid_payload
+Valida├º├úo: rela├º├úo q divergente ÔåÆ 400 invalid_payload
+Valida├º├úo: corpo > 16 KiB ÔåÆ 413 payload_too_large
+CORS: same-origin Vercel permitido; origem externa n├úo listada negada
+OK: runtime ML serverless verificado.

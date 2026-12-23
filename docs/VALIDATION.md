@@ -8,7 +8,7 @@ Sandbox Ubuntu; Node.js 22.23.4, pnpm 11.25.0 e Python 3.12.3. Three.js 0.180.0 
 
 ## Comandos e resultados finais
 
-`pnpm test`: **36 testes aprovados, zero falhas**. Evidência: [js-tests.txt](validation/js-tests.txt). Cobre oito features/unidades, tipos/NaN/Infinity/ausentes/extras, elegibilidade, fonte/época, demo sem fetch, URL ausente, resposta legada/moderna, 400/429/500/503, falha de rede/JSON, timeout, deduplicação e cancelamento individual, seleção obsoleta, TTL, versão, cache por ID+hash e health degradado. Cobre ainda seleção determinística com >32/menos32, sem padding, hash do snapshot, órbitas/IDs/geometria compartilhada, limite da cena, ausência de rede no loop e textos científicos/acessibilidade.
+`pnpm test`: **36 testes aprovados, zero falhas**. Evidência: [js-tests.txt](validation/js-tests.txt). Cobre oito features/unidades, tipos/NaN/Infinity/ausentes/extras, elegibilidade, fonte/época, rejeição de dados não reais sem fetch, URL ausente, resposta legada/moderna, 400/429/500/503, falha de rede/JSON, timeout, deduplicação e cancelamento individual, seleção obsoleta, TTL, versão, cache por ID+hash e health degradado. Cobre ainda seleção determinística com >32/menos32, sem padding, hash do snapshot, órbitas/IDs/geometria compartilhada, limite da cena, ausência de rede no loop e textos científicos/acessibilidade.
 
 `.venv/bin/python -m pytest -q backend/tests`: **114 testes aprovados**. Evidência: [python-tests.txt](validation/python-tests.txt). Cobre health/predict, schema rigoroso, relações orbitais, tipos e não finitos, payload 16 KiB, CORS/origem, 429/Retry-After, deadline e concorrência preservada após timeout, erros JSON/logs minimizados, loader por hash antes de desserializar, sklearn/features/escopo, classes binárias, score genuíno ou nulo, saída incompatível rejeitada, métricas/zero5xx e PSI com condição de ground truth para retreino. Modelos temporários e `FakeModel` são exclusivamente fixtures de teste; a inferência padrão usa `sbdb-reconstructed-v1`.
 
@@ -41,7 +41,7 @@ IDs finais:
 
 ## Interface e navegação verificadas
 
-Antes da revisão final, o navegador foi usado para verificar o modo normal com 32 registros, demo separado com cinco objetos inelegíveis para ML, seleção por teclado e raycasting, controles de pausa/velocidade/toggles, painel de fonte/época/hash e estado offline sem quebrar a cena. Capturas em 1440×900 e 390×844 estão em [desktop.png](validation/screenshots/desktop.png) e [mobile.png](validation/screenshots/mobile.png). A posição propagada e sua data de referência aparecem na UI, com aviso de aproximação não operacional. Não se afirma auditoria completa com todas as tecnologias assistivas; foi conferido o contrato de teclado, foco, texto e `aria-live="polite"`.
+Antes da revisão final, o navegador foi usado para verificar o modo normal com 32 registros, seleção por teclado e raycasting, controles de pausa/velocidade/toggles, painel de fonte/época/hash e estado offline sem quebrar a cena. Capturas em 1440×900 e 390×844 estão em [desktop.png](validation/screenshots/desktop.png) e [mobile.png](validation/screenshots/mobile.png). A posição propagada e sua data de referência aparecem na UI, com aviso de aproximação não operacional. Não se afirma auditoria completa com todas as tecnologias assistivas; foi conferido o contrato de teclado, foco, texto e `aria-live="polite"`.
 
 ## Revisão de código e correções
 
@@ -55,6 +55,6 @@ PSI foi verificado em testes de identidade e deslocamento, com fixtures sintéti
 
 ## Pacote e dependência externa
 
-O empacotador `python3 scripts/package_delivery.py` inclui fonte, build, snapshot, raw de auditoria, manifesto, fallback separado, PDF original, documentação, testes, capturas e o artefato `backend/models/pha-sbdb-reconstructed-v1.joblib` com seus metadados e hashes. Exclui `.git`, `node_modules`, `.venv`, caches, ambientes privados e logs operacionais. Acrescenta `SHA256SUMS.txt` para cada arquivo; verifica CRC e SHA-256 internos e gera checksum externo do ZIP. O resultado real é registrado em `validation/package.txt` na preparação final.
+O empacotador `python3 scripts/package_delivery.py` inclui fonte, build, snapshot, raw de auditoria, manifesto, documentação, testes, capturas e o artefato `backend/models/pha-sbdb-reconstructed-v1.joblib` com seus metadados e hashes. Exclui `.git`, `node_modules`, `.venv`, caches, ambientes privados e logs operacionais. Acrescenta `SHA256SUMS.txt` para cada arquivo; verifica CRC e SHA-256 internos e gera checksum externo do ZIP. O resultado real é registrado em `validation/package.txt` na preparação final.
 
 **Limitação:** o modelo é uma reconstrução treinada a partir da SBDB e não deve ser confundido com uma API de risco operacional. A baixa recuperação da classe PHA deve orientar a UX; novas versões exigem nova coleta, avaliação, hash e registro. O catálogo e o renderer continuam operacionais mesmo se a API ML for desligada.

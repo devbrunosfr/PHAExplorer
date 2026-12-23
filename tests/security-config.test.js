@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -54,7 +54,7 @@ test('caminhos de páginas raw aceitam arquivos internos e rejeitam traversal e 
     },
   ).trim();
   try {
-    assert.equal(call('page.json'), join(rawdir, 'page.json'));
+    assert.equal(realpathSync.native(call('page.json')), realpathSync.native(join(rawdir, 'page.json')));
     assert.throws(() => call('../outside.json'));
     assert.throws(() => call(join(tempRoot, 'outside.json')));
   } finally {

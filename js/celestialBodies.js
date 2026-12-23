@@ -204,10 +204,9 @@ export function createAsteroid(neo) {
   halo.rotation.x = Math.PI / 2;
   group.add(halo);
   group.userData.radius = size;
-  group.userData.label = neo.name.replace('NEO · ', '');
-  const real = neo.dataType === 'real';
+  group.userData.label = neo.name;
   const available = (value, suffix = '') => value === null || value === undefined ? 'não disponível' : `${value}${suffix}`;
-  const orbitDetails = real ? [
+  const orbitDetails = [
     ['e · EXCENTRICIDADE', neo.orbit.e.toFixed(6), 'adimensional'],
     ['a · SEMIEIXO MAIOR', neo.orbit.a.toFixed(6) + ' UA', 'não é distância atual'],
     ['i · INCLINAÇÃO', neo.orbit.i.toFixed(4) + '°', 'graus'],
@@ -218,16 +217,13 @@ export function createAsteroid(neo) {
     ['P · PERÍODO', neo.orbit.per.toFixed(3) + ' dias', 'elemento orbital NASA/JPL'],
     ['MOID · AUDITORIA', available(neo.moidAU, ' UA'), 'mínimo entre órbitas; não é aproximação atual; fora do ML'],
     ['H · AUDITORIA', available(neo.absoluteMagnitudeH), 'magnitude absoluta; fora do ML'],
-  ] : [
-    ['a · ÓRBITA VISUAL', neo.orbit.semiMajorAxisAU.toFixed(2) + ' UA', 'parâmetro demonstrativo'],
-    ['e · ÓRBITA VISUAL', neo.orbit.eccentricity.toFixed(2), 'parâmetro demonstrativo'],
   ];
   group.userData.info = {
-    id: neo.id, type: 'neo', name: neo.name, classLabel: real ? 'PHA OFICIAL · NASA/JPL' : 'NEO · DEMONSTRATIVO', color: '#ffb75d',
-    description: real ? 'Asteroide próximo da Terra classificado como PHA pela NASA/JPL. Identidade e elementos reais; forma, rotação e tamanho visual artísticos. PHA não significa colisão prevista.' : neo.description,
+    id: neo.id, type: 'neo', name: neo.name, classLabel: 'PHA OFICIAL · NASA/JPL', color: '#ffb75d',
+    description: 'Asteroide próximo da Terra classificado como PHA pela NASA/JPL. Identidade e elementos reais; forma, rotação e tamanho visual artísticos. PHA não significa colisão prevista.',
     details: [
-      ['NATUREZA DO DADO', real ? 'Real · snapshot NASA/JPL' : 'Simulado', 'aparência visual ilustrativa'],
-      ['PHA OFICIAL NASA/JPL', real ? 'Sim · fonte oficial' : 'não disponível', 'distinto da predição ML'],
+      ['NATUREZA DO DADO', 'Real · snapshot NASA/JPL', 'aparência visual ilustrativa'],
+      ['PHA OFICIAL NASA/JPL', 'Sim · fonte oficial', 'distinto da predição ML'],
       ['DIÂMETRO', available(neo.diameterKm, ' km'), 'campo físico publicado quando disponível'],
       ['VELOCIDADE', available(neo.velocityKmS, ' km/s'), 'não inferida a partir da animação'],
       ['DISTÂNCIA ATUAL', 'não disponível', 'não confundir com aproximação mínima'],

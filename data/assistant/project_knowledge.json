@@ -39,14 +39,14 @@
       "id": "project_scope",
       "topic": "projeto e escopo",
       "keywords": ["projeto", "pha explorer", "observatorio", "escopo", "o que tem", "conteudo", "funciona", "catalogo", "banco"],
-      "content": "PHA & Explorer é um explorador visual educacional do Sol, da Terra e de asteroides oficialmente classificados como PHA pela NASA/JPL. A cena carrega até 32 asteroides reais do snapshot para a visualização. A base auxiliar local pode pesquisar os 2.554 registros preservados nas respostas da coleta SBDB de 26/11/2026. A base local usa os campos retornados naquela coleta; não é todo o conteúdo da SBDB nem uma consulta ao vivo. O modo demonstrativo de cinco exemplos é separado dos registros reais.",
+      "content": "PHA & Explorer é um explorador visual educacional do Sol, da Terra e de asteroides oficialmente classificados como PHA pela NASA/JPL. A cena carrega até 32 asteroides reais do snapshot para a visualização. A base auxiliar local pode pesquisar os 2.554 registros preservados nas respostas da coleta SBDB de 26/11/2026. A base local usa os campos retornados naquela coleta; não é todo o conteúdo da SBDB nem uma consulta ao vivo.",
       "sources": ["README.md", "docs/SOURCES.md", "data/raw/collection.json"]
     },
     {
       "id": "scene_contents",
       "topic": "corpos na cena",
       "keywords": ["sol", "terra", "planeta", "planetas", "corpos", "asteroides na cena", "mostrar", "visualizacao"],
-      "content": "A visualização principal representa o Sol, a Terra e os asteroides carregados no modo selecionado. O catálogo real da cena é limitado a até 32 PHAs. A interface também oferece um modo demonstrativo separado com cinco exemplos; exemplos simulados não devem ser confundidos com registros NASA/JPL. A cena não pretende representar todos os planetas, luas ou corpos do Sistema Solar.",
+      "content": "A visualização principal representa o Sol, a Terra e os asteroides carregados no catálogo. O catálogo da cena é limitado a até 32 PHAs reais. A cena não pretende representar todos os planetas, luas ou corpos do Sistema Solar.",
       "sources": ["index.html", "js/celestialBodies.js", "js/asteroidCatalog.js"]
     },
     {

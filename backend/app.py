@@ -34,7 +34,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_MODEL_PATH = PROJECT_ROOT / "backend" / "models" / "pha-sbdb-reconstructed-v1.joblib"
 DEFAULT_METADATA_PATH = PROJECT_ROOT / "backend" / "models" / "pha-sbdb-reconstructed-v1.metadata.json"
 DEFAULT_MODEL_SHA256 = "e6ed92263bc5919a9b07ff1bd1a81a9b3356423781efeb5c7ac24655987576cb"
-DEFAULT_METADATA_SHA256 = "cff746dec92c7044061ee51f49d9b82be1ad553772baa2a928ead0ec3c503a38"
+DEFAULT_METADATA_SHA256 = "f3c8b894876c5941cf2d7e04ac69ebad3022230e1fc102a70dc0baf533a7a284"
 INFORMATIONAL_WARNING = (
     "Educational classifier output only: this is not an official PHA label, collision "
     "prediction, or damage assessment. The warning is informational and does not modify the score."

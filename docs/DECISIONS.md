@@ -14,13 +14,13 @@ A SBDB pode mudar entre páginas. Foram congeladas as três respostas originais,
 
 O hash SHA-256 está no manifesto separado para evitar um hash autorreferente do próprio JSON. O snapshot contém os 32 objetos e o manifesto lista seus IDs e todos os descartes. A cópia servida é conferida por WebCrypto antes de uso. Se a leitura falhar, usa-se a cópia embutida validada na entrega; a UI informa o fallback e não afirma que seu hash foi novamente verificado em runtime. Hash garante integridade dos bytes, não assinatura digital ou confiança automática em um manifesto de origem não confiável.
 
-## Real, demonstrativo e artístico
+## Real e artístico
 
-O modo principal contém somente PHAs reais; o modo demonstrativo preserva os cinco exemplos anteriores, explicitamente separado. Nunca se completa uma lista real insuficiente com fictícios. Identidade e elementos de objetos reais são NASA/JPL, mas mesh, textura, cor, marcador e tamanho visual são artísticos. Ausências físicas são `null` e “não disponível”.
+O catálogo contém somente PHAs reais; nunca se completa uma lista real insuficiente com fictícios. Identidade e elementos de objetos reais são NASA/JPL, mas mesh, textura, cor, marcador e tamanho visual são artísticos. Ausências físicas são `null` e “não disponível”.
 
 ## Órbitas e tempo
 
-Foi escolhida a política recomendada do PDF: propagação Kepleriana de dois corpos a partir de época TDB, anomalia média e período. A data do relógio UTC vira um dia juliano aproximado; não há conversão TDB/UTC precisa, perturbações ou solução de efemérides oficial. A referência de propagação é visível e a velocidade é didática. Não se apresenta posição como observação atual operacional. Não se derivam features de geometria ou fase de exemplos demonstrativos para alimentar ML.
+Foi escolhida a política recomendada do PDF: propagação Kepleriana de dois corpos a partir de época TDB, anomalia média e período. A data do relógio UTC vira um dia juliano aproximado; não há conversão TDB/UTC precisa, perturbações ou solução de efemérides oficial. A referência de propagação é visível e a velocidade é didática. Não se apresenta posição como observação atual operacional. Não se derivam features de geometria ou fase para alimentar o ML.
 
 ## Contrato e saída ML
 
@@ -28,7 +28,7 @@ A API aceita somente oito features canônicas, sem H/MOID, em unidades fixas e c
 
 O contrato binário é `0=não PHA` e `1=PHA`. Artefatos com strings, booleanos, multiclasses ou codificação desconhecida são rejeitados; não há mapeamento adivinhado. Nome/versão/escopo vêm dos metadados do operador. A compatibilidade e qualidade do champion real continuam não verificadas até recebê-lo. O frontend aceita resposta legada com somente `prediction`, sem inventar score, versão ou horário. `label` numérico da API permanece um alias compatível; a UI apresenta texto a partir da codificação explícita.
 
-Score é somente a probabilidade genuína da classe prevista, quando `predict_proba`/`classes_` permitem mapear; caso contrário é nulo. Threshold é metadado, não altera a saída nem o score. Oficial NASA/JPL e predição ML ficam separados, incluindo mensagem de divergência.
+Score é somente a probabilidade genuína da classe prevista, quando `predict_proba`/`classes_` permitem mapear; caso contrário é nulo. Threshold é metadado (0.5 no artefato padrão, limiar informativo de probabilidade de PHA), não altera a saída nem o score. Oficial NASA/JPL e predição ML ficam separados, incluindo mensagem de divergência.
 
 ## Rede, cache e implantação
 

@@ -12,6 +12,8 @@
     "catalog:collect": "python3 scripts/collect_catalog.py",
     "catalog:replay": "python3 scripts/collect_catalog.py --from-raw",
     "assistant:db": "python3 scripts/build_assistant_database.py",
+    "ml:export": "python3 scripts/export_serverless_model.py",
+    "ml:verify": "python3 scripts/verify_serverless_ml.py",
     "validate:data": "python3 scripts/validate_delivery.py"
   },
   "dependencies": { "three": "0.180.0" },

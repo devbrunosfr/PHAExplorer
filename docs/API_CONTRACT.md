@@ -20,11 +20,11 @@ Metadados mínimos:
   "model_version": "<versão do artefato declarada pelo operador>",
   "model_name": "<nome do artefato declarado pelo operador>",
   "scope": "classification_of_official_pha_label",
-  "threshold": null
+  "threshold": 0.5
 }
 ```
 
-`threshold` pode ser omitido/null ou um número finito em `[0,1]`. `backend/registry.json` lista v1, v2 e champion como indisponíveis, com hashes `null`; não inventa artefatos nem checksums.
+`threshold` pode ser omitido/null ou um número finito em `[0,1]`. O artefato `sbdb-reconstructed-v1` declara `0.5` como limiar informativo de probabilidade de PHA (acima de 0,5 o estimador retorna PHA); ele não é aplicado para alterar a saída nem o score. `backend/registry.json` lista v1, v2 e champion como indisponíveis, com hashes `null`; não inventa artefatos nem checksums.
 
 **Confiança:** `joblib`/pickle é executável durante a desserialização. Artefatos e JSONs devem vir somente de operador confiável, em paths protegidos e imutáveis para usuários da API, com hashes obtidos fora de banda. Não existe endpoint de upload.
 
@@ -89,7 +89,7 @@ As oito entradas devem ser números JSON reais inteiros/decimais finitos; string
   "prediction": 1,
   "label": 1,
   "score": 0.75,
-  "threshold": null,
+  "threshold": 0.5,
   "is_official_label": false,
   "scope": "classification_of_official_pha_label",
   "features_used": ["e", "a", "i", "om", "w", "ma", "q", "per"],
@@ -142,6 +142,10 @@ Métricas locais:
 `metrics_cli` calcula p50/p95/p99, taxa `error_unexpected`, total 5xx e sinaliza os alvos `error_unexpected <= 1%`, `p95 <= 500 ms` e `http_5xx_count = 0`. Um 503 por artefato removido ou inválido viola o alvo zero 5xx e deve ser tratado operacionalmente. É observabilidade de serviço, não qualidade do modelo.
 
 `psi_cli` usa CSV baseline/current com cabeçalho exatamente nas oito features e bins fixados pelos quantis do baseline. Marca drift somente para `PSI > 0.20`. PSI sozinho nunca recomenda retreino. A recomendação vira `true` apenas se pelo menos uma feature superar 0,20 **e** o operador fornecer `--labels-confirmed-performance-decline`, atestando avaliação independente com ground truth e degradação confirmada. A CLI não verifica essa avaliação nem calcula acurácia. Não se reporta acurácia de produção sem ground-truth labels representativos.
+
+## Publicação online (Vercel Functions)
+
+O frontend publicado em `https://pha-explorer.vercel.app` configura `VITE_ML_API_URL=/api/ml` via `.env.production` e consulta a mesma origem. As Vercel Functions `api/ml/health.py` e `api/ml/predict.py` expõem `/api/ml/health` e `/api/ml/predict` usando `backend/ml_serverless_runtime.py`, que executa em Python puro as árvores exportadas do artefato verificado (`backend/serverless/pha-sbdb-reconstructed-v1.trees.json`, SHA-256 fixado no runtime). O contrato de entrada/saída, validação, limite de 16 KiB, CORS e formato de erros é o mesmo descrito acima; o modelo exportado é comparado ao `joblib` por `scripts/verify_serverless_ml.py` e não depende de scikit-learn em produção.
 
 ## Instalação e execução
 

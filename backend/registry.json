@@ -9,7 +9,7 @@
       "model_version": "sbdb-reconstructed-v1",
       "model_name": "HistGradientBoostingClassifier reconstructed from NASA/JPL SBDB",
       "sha256": "e6ed92263bc5919a9b07ff1bd1a81a9b3356423781efeb5c7ac24655987576cb",
-      "metadata_sha256": "cff746dec92c7044061ee51f49d9b82be1ad553772baa2a928ead0ec3c503a38",
+      "metadata_sha256": "f3c8b894876c5941cf2d7e04ac69ebad3022230e1fc102a70dc0baf533a7a284",
       "source": "NASA/JPL SBDB Query API",
       "dataset_rows": 43353,
       "pha_rows": 2559,

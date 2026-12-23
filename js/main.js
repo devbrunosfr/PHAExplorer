@@ -4,9 +4,9 @@ import { createCamera, focusCameraOn, resetCamera } from './camera.js';
 import { createSun, createEarth, createAsteroid, createMarker, disposeBody } from './celestialBodies.js';
 import { createInteractionController } from './interactions.js';
 import { createUI, initTheme } from './ui.js';
-import { loadCatalog, demonstrationCatalog, CATALOG_LIMIT } from './asteroidCatalog.js';
+import { loadCatalog, CATALOG_LIMIT } from './asteroidCatalog.js';
 import { createMLService, createSelectionGuard } from './mlService.js';
-import { visualOrbit, dateToJulian, propagatedPosition, positionAtTrueAnomaly, SIMULATION_DAYS_PER_SECOND } from './orbitalMechanics.js';
+import { visualOrbit, dateToJulian, propagatedPosition, SIMULATION_DAYS_PER_SECOND } from './orbitalMechanics.js';
 import { createZoomSignature } from './zoomSignature.js';
 import { createAssistantUI } from './assistant.js';
 
@@ -64,7 +64,7 @@ const ui = createUI({
     if (mode === 'temporary') showTemporaryScene();
     else {
       hideTemporaryScene();
-      installCatalog(mode === 'demo' ? demonstrationCatalog() : realCatalog);
+      installCatalog(realCatalog);
     }
   },
   onLayerToggle: (layer, button) => {
@@ -299,7 +299,7 @@ function discardTemporaryObjects() {
   if (state.mode === 'temporary' && restoreCatalog) {
     state.mode = restoreCatalog.mode;
     installCatalog(restoreCatalog);
-    catalogMode.value = restoreCatalog.mode === 'demonstration' ? 'demo' : 'real';
+    catalogMode.value = 'real';
   } else {
     if (state.mode === 'temporary') state.mode = restoreCatalog?.mode || 'real';
     bodies = [sun, earth, ...neoBodies];
@@ -411,8 +411,7 @@ function animate(now) {
   const activeAsteroids = state.mode === 'temporary' ? temporaryBodies : neoBodies;
   for (const body of activeAsteroids) {
     const object = body.userData.neo;
-    if (object.dataType === 'real') propagatedPosition(object.orbit, object.orbitEpochJD, jd, 5.7, body.position);
-    else positionAtTrueAnomaly(body.userData.orbit, (object.orbit.phaseDeg * Math.PI / 180) + state.elapsedDays * object.orbit.speed / 5, 5.7, body.position);
+    propagatedPosition(object.orbit, object.orbitEpochJD, jd, 5.7, body.position);
     body.children[0].rotation.y += simulationDelta * .18;
     body.children[0].rotation.x += simulationDelta * .12;
   }

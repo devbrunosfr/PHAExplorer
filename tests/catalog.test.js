@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
-import { selectCatalog, loadCatalog, demonstrationCatalog, CATALOG_LIMIT } from '../js/asteroidCatalog.js';
+import { selectCatalog, loadCatalog, CATALOG_LIMIT } from '../js/asteroidCatalog.js';
 import { ML_FEATURES, getMLFeatures } from '../js/mlContract.js';
 import { positionAtTrueAnomaly, solveKepler, trueAnomalyAt, propagatedPosition, visualOrbit } from '../js/orbitalMechanics.js';
 import { createAsteroid, disposeBody } from '../js/celestialBodies.js';
@@ -12,6 +12,7 @@ const bytes = readFileSync(new URL('../public/data/asteroids.snapshot.json', imp
 const snapshot = JSON.parse(bytes);
 const manifest = JSON.parse(readFileSync(new URL('../public/data/asteroids.manifest.json', import.meta.url)));
 const first = snapshot.objects[0];
+const nonRealRecord = { ...first, id: '99999999', spkid: '99999999', dataType: 'non-real' };
 
 test('snapshot contém exatamente32 IDs reais oficiais NEA/PHA elegíveis e fonte/época/unidades', () => {
   assert.equal(snapshot.objects.length, CATALOG_LIMIT);
@@ -31,17 +32,17 @@ test('SHA-256 verifica bytes exatos e cópia embutida idêntica', () => {
   assert.equal(manifest.receivedCount - manifest.discardedCount,32);
 });
 
-test('payload>32 recebe ordenação numérica estável e limite32 sem simulado', () => {
+test('payload>32 recebe ordenação numérica estável e limite32 sem registros não reais', () => {
   const rows = Array.from({length:80},(_,i) => ({...structuredClone(first),id:String(90000000+i),spkid:String(90000000+i)}));
   const expected = rows.slice(0,32).map((obj) => obj.id);
-  rows.reverse(); rows.push(demonstrationCatalog().objects[0]);
+  rows.reverse(); rows.push(nonRealRecord);
   const result = selectCatalog(rows);
   assert.deepEqual(result.dataset.finalIds,expected);
   assert.equal(result.objects.length,32); assert.equal(result.dataset.clientDiscarded.length,49);
 });
 
-test('menos de32 mantém contagem real sem completar com fictícios e descarta duplicados', () => {
-  const result = selectCatalog([...snapshot.objects.slice(0,4),first,demonstrationCatalog().objects[0]]);
+test('menos de32 mantém contagem real sem completar com outros registros e descarta duplicados', () => {
+  const result = selectCatalog([...snapshot.objects.slice(0,4),first,nonRealRecord]);
   assert.equal(result.objects.length,4); assert.ok(result.dataset.insufficientReason);
   assert.equal(result.dataset.clientDiscarded.length,2);
 });
@@ -52,13 +53,11 @@ test('registro sem feature ou rótulo oficial inválido não entra no conjunto r
   assert.equal(selectCatalog([invalid,notOfficial]).objects.length,0);
 });
 
-test('fallback offline usa snapshot real embutido e nunca mistura os5 demonstrativos', async () => {
+test('fallback offline usa snapshot real embutido e nunca mistura registros não reais', async () => {
   const catalog = await loadCatalog({ fetchImpl: async () => { throw new Error('network offline'); }});
   assert.equal(catalog.objects.length,32); assert.equal(catalog.mode,'real');
   assert.equal(catalog.origin,'embedded_validated_snapshot');
   assert.ok(catalog.objects.every((obj) => obj.dataType === 'real'));
-  assert.equal(demonstrationCatalog().objects.length,5);
-  assert.equal(demonstrationCatalog().dataset.returnedCount,0);
 });
 
 test('carregamento do snapshot valida hash SHA-256 antes de usá-lo', async () => {

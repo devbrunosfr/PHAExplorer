@@ -1,11 +1,17 @@
-$ vite build
-vite v7.2.2 building client environment for production...
+﻿cmd : $ vite build
+No linha:1 caractere:86
++ ... PHA_Explorer_work\PHA_Explorer'; cmd /c "pnpm.cmd build" 2>&1 | Out-F ...
++                                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ($ vite build:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[36mvite v7.3.8 [32mbuilding client environment for production...[36m[39m
 transforming...
-✓ 21 modules transformed.
+[32mÔ£ô[39m 21 modules transformed.
 rendering chunks...
 computing gzip size...
-dist/index.html                  10.87 kB │ gzip:   3.56 kB
-dist/assets/index-C-83EGcC.css   19.43 kB │ gzip:   5.13 kB
-dist/assets/index-DgBjNPFy.js   274.28 kB │ gzip:  43.50 kB
-dist/assets/three-kAHXHjuA.js   494.77 kB │ gzip: 124.59 kB
-✓ built in 2.05s
+[2mdist/[22m[32mindex.html                 [39m[1m[2m 19.33 kB[22m[1m[22m[2m Ôöé gzip:   5.56 kB[22m
+[2mdist/[22m[35massets/index-BNwB8V8L.css  [39m[1m[2m 32.48 kB[22m[1m[22m[2m Ôöé gzip:   7.27 kB[22m
+[2mdist/[22m[36massets/index-DIl8hIf6.js   [39m[1m[2m290.73 kB[22m[1m[22m[2m Ôöé gzip:  49.26 kB[22m
+[2mdist/[22m[36massets/three-Bw0-UwGs.js   [39m[1m[2m494.75 kB[22m[1m[22m[2m Ôöé gzip: 124.59 kB[22m
+[32mÔ£ô built in 622ms[39m

@@ -10,12 +10,12 @@ export function dateToJulian(date) {
 
 export function visualOrbit(raw) {
   return {
-    a: raw.a ?? raw.semiMajorAxisAU,
-    e: raw.e ?? raw.eccentricity,
-    i: raw.i ?? raw.inclinationDeg ?? 0,
-    om: raw.om ?? raw.nodeDeg ?? 0,
+    a: raw.a,
+    e: raw.e,
+    i: raw.i ?? 0,
+    om: raw.om ?? 0,
     w: raw.w ?? 0,
-    ma: raw.ma ?? raw.phaseDeg ?? 0,
+    ma: raw.ma ?? 0,
     per: raw.per ?? null,
   };
 }
@@ -39,10 +39,10 @@ export function trueAnomalyAt(orbit, epochJD, simulationJD) {
 
 // Eclíptica J2000 mapeada para Three.js: eixo Y é normal; (x,y,z)_astro -> (x,z,-y)_3D.
 export function positionAtTrueAnomaly(raw, anomaly, scale = ORBIT_SCALE, target = {}) {
-  const a = raw.a ?? raw.semiMajorAxisAU;
-  const e = raw.e ?? raw.eccentricity;
-  const inclination = (raw.i ?? raw.inclinationDeg ?? 0) * DEG;
-  const node = (raw.om ?? raw.nodeDeg ?? 0) * DEG;
+  const a = raw.a;
+  const e = raw.e;
+  const inclination = (raw.i ?? 0) * DEG;
+  const node = (raw.om ?? 0) * DEG;
   const argument = (raw.w ?? 0) * DEG + anomaly;
   const radius = a * scale * (1 - e * e) / (1 + e * Math.cos(anomaly));
   const cosNode = Math.cos(node), sinNode = Math.sin(node);

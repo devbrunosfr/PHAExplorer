@@ -19,8 +19,7 @@ function sourceLabel(source) {
   return bits.length ? bits.join(' — ') : NOT_AVAILABLE;
 }
 
-function titleFor(status, object) {
-  if (object?.dataType === 'simulated' || status === 'simulated') return 'Dado simulado — sem classificação';
+function titleFor(status) {
   switch (status) {
     case 'offline': return 'Classificação ML offline';
     case 'loading': return 'Consultando classificação ML';
@@ -34,9 +33,6 @@ function titleFor(status, object) {
 }
 
 function messageFor(status, result, object, prediction, official) {
-  if (object?.dataType === 'simulated' || status === 'simulated') {
-    return 'Este objeto é demonstrativo; nenhuma inferência foi executada e dados simulados não são apresentados como observações reais.';
-  }
   if (status === 'offline') return result?.reason || 'Serviço ML indisponível; os dados orbitais permanecem visíveis sem uma inferência.';
   if (status === 'loading') return 'A classificação está sendo solicitada ao serviço ML.';
   if (status === 'ineligible') return result?.reason || 'Os metadados, unidades ou elementos orbitais não atendem ao contrato ML.';
@@ -82,7 +78,7 @@ export function getMLPresentation(result, object) {
       : 'neutral';
 
   return {
-    title: titleFor(status, object),
+    title: titleFor(status),
     message: messageFor(status, result, object, prediction, official),
     tone,
     rows,

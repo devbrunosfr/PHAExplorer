@@ -1,6 +1,6 @@
 import { getMLFeatures, ML_FEATURES } from './mlContract.js';
 
-const DEFAULT_BASE_URL = import.meta.env?.VITE_ML_API_URL || '';
+const DEFAULT_BASE_URL = (import.meta.env && import.meta.env.VITE_ML_API_URL) || '';
 const own = (value, key) => Object.prototype.hasOwnProperty.call(value, key);
 const now = () => (typeof performance !== 'undefined' && typeof performance.now === 'function' ? performance.now() : Date.now());
 

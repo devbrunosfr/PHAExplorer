@@ -69,10 +69,10 @@ test('valid real SBDB object yields only the canonical eight features', () => {
   assert.equal(Object.hasOwn(result.features, 'phaOfficial'), false);
 });
 
-test('simulated data is ineligible and classify never calls fetch for it', async () => {
+test('non-real data is ineligible and classify never calls fetch for it', async () => {
   let calls = 0;
   const service = createMLService({ baseUrl: '/api/ml', fetchImpl: async () => { calls += 1; return jsonResponse({ prediction: 1 }); } });
-  const result = await service.classify({ ...eligibleObject(), dataType: 'simulated' });
+  const result = await service.classify({ ...eligibleObject(), dataType: 'non-real' });
   assert.equal(result.status, 'ineligible');
   assert.match(result.reason, /dataType/);
   assert.equal(calls, 0);
@@ -313,9 +313,9 @@ test('presentation is plain Portuguese text, keeps official PHA separate, and do
   const offline = getMLPresentation({ status: 'offline' }, object);
   assert.equal(offline.title, 'Classificação ML offline');
   assert.equal(offline.rows.find(([label]) => label === 'Versão do modelo')[1], 'não disponível');
-  const simulated = getMLPresentation({ status: 'ineligible' }, { dataType: 'simulated' });
-  assert.equal(simulated.title, 'Dado simulado — sem classificação');
-  assert.match(simulated.message, /nenhuma inferência foi executada/);
+  const ineligible = getMLPresentation({ status: 'ineligible', reason: 'Campos obrigatórios ausentes.' }, object);
+  assert.equal(ineligible.title, 'Objeto inelegível para classificação ML');
+  assert.equal(ineligible.message, 'Campos obrigatórios ausentes.');
   assert.equal(JSON.stringify(view).includes('accuracy'), false);
 });
 

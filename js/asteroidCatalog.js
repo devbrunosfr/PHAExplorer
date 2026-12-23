@@ -1,5 +1,4 @@
 import { getMLFeatures } from './mlContract.js';
-import { NEO_DATA } from './asteroidData.js';
 import embeddedSnapshot from '../data/snapshot/asteroids.snapshot.json' with { type: 'json' };
 import embeddedManifest from '../data/snapshot/asteroids.manifest.json' with { type: 'json' };
 
@@ -41,7 +40,7 @@ export function selectCatalog(records, manifest = {}) {
       ...manifest, selectionMode: SELECTION_MODE, requestedCount: CATALOG_LIMIT,
       returnedCount: objects.length, finalIds: objects.map((obj) => obj.id),
       clientReceivedCount: records.length, clientDiscarded: discarded,
-      insufficientReason: objects.length < CATALOG_LIMIT ? 'Menos de 32 PHAs reais elegíveis; nenhum objeto fictício foi acrescentado.' : null,
+      insufficientReason: objects.length < CATALOG_LIMIT ? 'Menos de 32 PHAs reais elegíveis; nenhum outro objeto foi acrescentado.' : null,
     },
   };
 }
@@ -79,13 +78,4 @@ export async function loadCatalog({ fetchImpl = globalThis.fetch, timeoutMs = 35
   } finally {
     clearTimeout(timeout);
   }
-}
-
-export function demonstrationCatalog() {
-  return {
-    objects: NEO_DATA.map((obj) => ({ ...obj, phaOfficial: null, neoOfficial: null, ml: { eligible: false, status: 'ineligible' } })),
-    mode: 'demonstration', origin: 'separate_demonstration_fallback',
-    dataset: { requestedCount: 32, returnedCount: 0, demonstrationCount: NEO_DATA.length, finalIds: [], selectionMode: 'explicit_demonstration', snapshotHash: null },
-    warning: 'Modo demonstrativo separado. Não contém observações reais e não envia objetos à API ML.',
-  };
 }
