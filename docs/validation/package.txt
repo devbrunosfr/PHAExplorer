@@ -1,7 +1,4 @@
-Comando executado: python3 scripts/package_delivery.py --output ../PHA_Explorer_sem_demo.zip
+Comando executado: python -X utf8 scripts/package_delivery.py --output "C:\Users\025.042128\Music\PHA_Explorer_ML_online.zip"
 Resultado: ZIP gerado com fonte, build, dados reais, manifesto, raw de auditoria, testes e documentação.
 Validação executada: CRC de cada entrada e SHA-256 de cada arquivo contra SHA256SUMS.txt; todos passaram.
-Inspeção adicional: 32 objetos no snapshot; README, API Flask, relatório e dist/index.html presentes; .git/node_modules/.venv/caches e ambientes privados ausentes.
-O SHA-256 externo acompanha o ZIP no arquivo .zip.sha256. Não é inserido dentro do próprio ZIP, evitando autorreferência.
-Este registro foi acrescentado após a validação inicial; a versão final é novamente gerada e verificada pelo mesmo empacotador antes da entrega.
-O artefato sbdb-reconstructed-v1 e seus metadados foram distribuídos e verificados por hash.
+Inspeção adicional: 32 objetos no snapshot; README, API Flask, funções ML da Vercel (api/ml/health.py e api/ml/predict.py), runtime serverless pinado, árvores exportadas do modelo, .env.production e dist/index.html presentes; .git, node_modules, .venv, caches e logs operacionais excluídos.
