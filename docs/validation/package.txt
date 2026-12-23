@@ -1,4 +1,4 @@
-Comando executado: python -X utf8 scripts/package_delivery.py --output "C:\Users\025.042128\Music\PHA_Explorer_ML_online.zip"
-Resultado: ZIP gerado com fonte, build, dados reais, manifesto, raw de auditoria, testes e documentação.
+Comando executado: python -X utf8 scripts/package_delivery.py --output "C:\Users\025.042128\Music\PHA_Explorer_chatbot_corrigido.zip"
+Resultado: ZIP gerado com fonte, build, dados reais, manifesto, raw de auditoria, testes, documentação e evidências (ML online e chatbot corrigido).
 Validação executada: CRC de cada entrada e SHA-256 de cada arquivo contra SHA256SUMS.txt; todos passaram.
-Inspeção adicional: 32 objetos no snapshot; README, API Flask, funções ML da Vercel (api/ml/health.py e api/ml/predict.py), runtime serverless pinado, árvores exportadas do modelo, .env.production e dist/index.html presentes; .git, node_modules, .venv, caches e logs operacionais excluídos.
+Inspeção adicional: 32 objetos no snapshot; README, API Flask, funções Vercel do assistente (chat e health) e do ML, runtime serverless pinado, .env.production e dist/index.html presentes; .git, node_modules, .venv, caches e logs operacionais excluídos.

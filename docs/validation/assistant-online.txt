@@ -1,16 +1,13 @@
-Aguardando o deploy aplicar a verificação de origem (sonda OPTIONS sem acionar o modelo)...
-tentativa 1: OPTIONS origem proibida -> HTTP 403
-[OK] deploy aplicou bloqueio de origem: HTTP 403 para Origin https://evil.example
+Aguardando o deploy da função de health do assistente...
+tentativa 1: GET /api/assistant/health -> HTTP 200 application/json; charset=utf-8
+[OK] bloqueio de origem na função de chat: HTTP 403 para Origin https://evil.example
 [OK] preflight origem permitida: HTTP 204 · ACAO=https://pha-explorer.vercel.app
-Traceback (most recent call last):
-  File "C:\Users\025.042128\AppData\Local\Temp\opencode\PHA_Explorer_work\verify_assistant_online.py", line 51, in <module>
-    body = json.loads(raw.decode())
-  File "C:\Program Files\Python314\Lib\json\__init__.py", line 352, in loads
-    return _default_decoder.decode(s)
-           ~~~~~~~~~~~~~~~~~~~~~~~^^^
-  File "C:\Program Files\Python314\Lib\json\decoder.py", line 345, in decode
-    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
-               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Program Files\Python314\Lib\json\decoder.py", line 363, in raw_decode
-    raise JSONDecodeError("Expecting value", s, err.value) from None
-json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+[OK] health público: {"status": "fallback", "ollama_configured": true, "ollama_reachable": null, "model_available": null, "database_ready": true}
+[OK] pergunta de astronomia geral (UA): HTTP 200 · intent=astronomy_general · UA é a unidade astronômica (em inglês, astronomical unit): a distância média entre a Terra e o Sol, de cerca de 149,6 milhões de quilômetros. Ela é usada para expressar distâncias no Sistema Solar; o MOID do catálogo, po
+[OK] diâmetro do Apophis: HTTP 200 · intent=object_field · O diâmetro de 99942 Apophis (2004 MN4) é 0,34 km. Esse valor vem do snapshot local da NASA/JPL e não é uma medição nova.
+[OK] contagem do catálogo: HTTP 200 · intent=catalog_count · O banco local do assistente reúne 2.554 asteroides classificados como PHA pela NASA/JPL. Desses, 340 têm diâmetro publicado e 2.214 não têm. A cena 3D mostra apenas 32 deles.
+[OK] recusa de tema político: HTTP 200 · intent=off_topic_refusal · Não posso ajudar com política. Posso falar sobre astronomia, o Sistema Solar, os registros NASA/JPL do projeto e a cena 3D. Quer perguntar algo sobre esses tema
+[OK] recusa de arma/explosivo: HTTP 200 · intent=abuse_refusal · Não posso ajudar com armas, explosivos ou instruções para destruir asteroides. Posso falar sobre defesa planetária em nível conceitual: monitoramento, alertas d
+[OK] conversa social: HTTP 200 · intent=social_greeting · Olá! Sou o Assistente do Observatório PHA & Explorer. Posso explicar o Sistema Solar, os registros NASA/JPL do projeto e a cena 3D. O que você quer saber?
+
+all_ok: True
