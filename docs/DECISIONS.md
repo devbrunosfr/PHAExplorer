@@ -40,4 +40,13 @@ Frontend estático é o padrão, sem URL ML. Flask é executado separadamente. O
 
 Artefatos são controlados por operador e verificados por pin externo antes de desserializar; pickle/joblib continua executável e não deve receber uploads. CORS é uma política de navegador, não autenticação. Rate limit é por conexão/IP e por processo, sem confiança implícita em forwarded headers. Deadline limita resposta, não interrompe à força o modelo em thread; isolamento rígido e rate limit distribuído exigem infraestrutura adicional.
 
+## Assistente conversacional
+
+O escopo é decidido pela intenção da frase, não por uma palavra isolada: a presença de "Terra" ou "Sol" não transforma política, receita, programação ou pedido de arma em assunto de astronomia. Recusas de abuso e de tema são determinísticas e nunca passam pelo modelo; perguntas em escopo, inclusive rankings e fatos gerais, podem ser redigidas pelo modelo, mas só se todos os números da resposta calculada forem preservados.
+
+O histórico do navegador é tratado como não confiável: falas do assistente enviadas pelo cliente não são repassadas ao modelo como verdade, e o servidor mantém os turnos confiáveis por instância. Sem armazenamento compartilhado, esse histórico se perde entre instâncias serverless; nesse caso o cliente pode enviar apenas perguntas do usuário, que são usadas para resolver referências. Contagens, comparações e rankings são sempre calculados no código sobre o banco local, nunca pelo modelo.
+
+O limite de requisições da função Vercel é por instância. Para um limite compartilhado entre instâncias, o firewall/WAF da plataforma deve ser configurado; o código não finge um armazenamento distribuído que não existe.
+
+
 Métricas de serviço incluem p50/p95/p99, erros inesperados e 5xx. Os alvos são erros inesperados ≤1%, p95 ≤500 ms e zero 5xx. Um 503 por artefato inválido viola o alvo zero 5xx. Resultados do holdout do modelo SBDB são separados de testes com mocks e não representam desempenho operacional futuro. PSI >0,20 indica drift; retreino exige também queda confirmada com labels reais. Não há falsa acurácia de produção.

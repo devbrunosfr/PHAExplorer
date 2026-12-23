@@ -1,13 +1,43 @@
 from __future__ import annotations
 
+import importlib.util
+import io
 import json
 import threading
 import time
 from collections import OrderedDict
+from pathlib import Path
 
 import pytest
 
 from backend.tests.conftest import FakeModel, NoProbabilityModel, SlowTrackingModel
+
+ROOT = Path(__file__).resolve().parents[2]
+
+
+def _load_vercel_assistant():
+    path = ROOT / "api" / "assistant" / "chat.py"
+    spec = importlib.util.spec_from_file_location("pha_vercel_assistant_for_tests", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def _invoke_handler(module, method: str, headers: dict, body: bytes = b""):
+    handler = module.handler.__new__(module.handler)
+    handler.headers = headers
+    handler.rfile = io.BytesIO(body)
+    handler.wfile = io.BytesIO()
+    handler.command = method
+    handler.request_version = "HTTP/1.1"
+    handler.requestline = f"{method} /api/assistant/chat HTTP/1.1"
+    handler.log_message = lambda *args, **kwargs: None
+    recorded = {"headers": {}}
+    handler.send_response = lambda code, message=None: recorded.update(status=code)
+    handler.send_header = lambda name, value: recorded["headers"].__setitem__(name, value)
+    handler.end_headers = lambda: None
+    getattr(handler, f"do_{method}")()
+    return recorded
 
 
 def _body(features):
@@ -370,3 +400,57 @@ def test_runtime_rejects_invalid_prediction_class_with_safe_json_error(make_app,
     response = make_app(InvalidClass()).test_client().post("/predict", json=_body(valid_features))
     assert response.status_code == 500
     assert response.get_json()["error"]["code"] == "internal_error"
+
+
+def test_assistant_rate_limit_returns_429(make_app):
+    client = make_app(ASSISTANT_RATE_LIMIT_REQUESTS=1).test_client()
+    first = client.post("/api/assistant/chat", json={"message": "O que é o Sol?"})
+    assert first.status_code == 200
+    limited = client.post("/api/assistant/chat", json={"message": "O que é o Sol?"})
+    assert limited.status_code == 429
+    assert limited.get_json()["error"]["code"] == "rate_limited"
+
+
+def test_vercel_assistant_function_applies_origin_allowlist():
+    module = _load_vercel_assistant()
+    headers = {
+        "Origin": "https://pha-explorer.vercel.app",
+        "Host": "pha-explorer.vercel.app",
+        "x-forwarded-proto": "https",
+    }
+    assert module.guard(headers, limit=False) == ("https://pha-explorer.vercel.app", None, None)
+    assert module.guard({**headers, "Origin": "https://evil.example"}, limit=False) == (None, 403, None)
+
+
+def test_vercel_assistant_function_returns_429_above_limit(monkeypatch):
+    monkeypatch.setenv("OLLAMA_MODEL", "")
+    module = _load_vercel_assistant()
+    module._RATE_LIMITER = module._GUARD.SlidingWindowRateLimiter(limit=1, window_seconds=60, max_tracked_ips=10)
+    headers = {
+        "Origin": "https://pha-explorer.vercel.app",
+        "Host": "pha-explorer.vercel.app",
+        "x-forwarded-proto": "https",
+    }
+    body = json.dumps({"message": "O que é o Sol?"}).encode("utf-8")
+    headers = {**headers, "Content-Type": "application/json", "Content-Length": str(len(body))}
+    first = _invoke_handler(module, "POST", headers, body)
+    assert first["status"] == 200
+    second = _invoke_handler(module, "POST", headers, body)
+    assert second["status"] == 429
+    assert second["headers"].get("Retry-After")
+    forbidden = _invoke_handler(module, "POST", {**headers, "Origin": "https://evil.example"}, body)
+    assert forbidden["status"] == 403
+
+
+def test_vercel_assistant_preflight_and_health_keep_cors():
+    module = _load_vercel_assistant()
+    headers = {
+        "Origin": "https://pha-explorer.vercel.app",
+        "Host": "pha-explorer.vercel.app",
+        "x-forwarded-proto": "https",
+    }
+    options = _invoke_handler(module, "OPTIONS", headers)
+    assert options["status"] == 204
+    assert options["headers"].get("Access-Control-Allow-Origin") == headers["Origin"]
+    health = _invoke_handler(module, "GET", headers)
+    assert health["status"] == 200

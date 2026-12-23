@@ -17,7 +17,7 @@ def eligible(path: Path) -> bool:
         return False
     if any(part in EXCLUDED_DIRS for part in relative.parts):
         return False
-    if path.name.startswith('.env') and path.name not in {'.env.example', '.env.production'}:
+    if path.name.startswith('.env') and path.name not in {'.env.example', '.env.production', '.env.vercel.example'}:
         return False
     if path.suffix.lower() in {'.pyc', '.zip', '.pkl', '.log'}:
         return False

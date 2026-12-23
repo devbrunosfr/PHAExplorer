@@ -343,7 +343,7 @@ export function createAssistantUI({ onFocus, onCreate }) {
       const response = await fetch('/api/assistant/chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ conversation_id: conversationId, message, history: [...history, { role: 'user', content: message }].slice(-8) }),
+        body: JSON.stringify({ conversation_id: conversationId, message, history: history.slice(-6) }),
         signal: requestController.signal,
       });
       if (request.cancelled || activeRequest !== request) return;

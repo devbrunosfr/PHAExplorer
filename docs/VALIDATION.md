@@ -17,6 +17,20 @@ Evidências desta atualização:
 
 Ambiente desta atualização: Windows, Node.js v24.22.2, pnpm 11.25.0, Vite 7.3.8 e Python 3.14.7. Nesta máquina não havia Flask/pytest instalados; a validação Python foi feita com os scripts stdlib acima e comparação direta com o artefato `joblib` via scikit-learn/numpy/joblib disponíveis. A suíte Flask/pytest de 26/11/2026 permanece registrada nas seções históricas abaixo.
 
+## Atualização — 23/12/2026: correções do chatbot
+
+O assistente foi corrigido conforme o prompt de revisão: escopo por intenção (política, receitas, programação e armas são recusados mesmo citando Terra ou Sol), comparação de marcadores por palavras inteiras, conversa social, referências a objetos da resposta anterior, comparação entre asteroides, contagens no banco, diâmetro direto de um objeto, tolerância a erro de digitação, aviso de asteroide ausente do banco PHA e criação na cena sem exigir "cena/3D". Arquitetura: respostas diretas (sem colar documentos), contexto limitado, histórico do servidor como fonte e histórico do navegador não confiável, remoção de `perguntas_leigas_prioritarias`, redação pelo modelo apenas com todos os números preservados, falhas do Ollama registradas sem chaves/dados e novo `SYSTEM_PROMPT` da seção 6.
+
+Resultados reais nesta máquina (Flask 3.1.3 e pytest 9.2.0 instalados em `.venv` local, que não entra no pacote):
+
+- `pytest backend/tests -q`: **173 testes aprovados, zero falhas** (114 existentes + 59 novos). Evidência: [python-tests.txt](validation/python-tests.txt). Os testes novos cobrem cada linha das tabelas 2 e 3 com modelo desligado e com modelo simulado (ligado), além de histórico não confiável, pergunta não duplicada, preservação de números, fallback quando o modelo falha, log sem segredo, health sem modelo, 429 no Flask e na função Vercel, 403 de origem e preflight CORS da função.
+- `node --test tests/*.test.js`: **41 testes aprovados, zero falhas** (39 existentes + 2 novos para o histórico do cliente e a tela de login inalterada). Evidência: [js-tests.txt](validation/js-tests.txt).
+- `pnpm build` (Vite 7.3.8): 21 módulos, `dist/assets/index-C1XMCflg.js`. Evidência: [build.txt](validation/build.txt).
+
+Três testes existentes precisaram mudar, somente nos pontos afetados pelas correções: (1) `test_ollama_receives_complete_record_relevant_documents_and_authoritative_base` agora verifica que `perguntas_leigas_prioritarias` **não** vai no contexto, que o novo prompt usa "conhecimento consolidado" e que uma redação do modelo sem os números da resposta base é descartada; (2) `test_two_turn_history_rewrites_reference_and_reaches_ollama` passou a exigir que falas do assistente vindas do navegador **não** sejam repassadas ao modelo; (3) `test_ranking_and_out_of_scope_questions_do_not_call_ollama` virou `test_refusals_and_clarifications_do_not_call_ollama`, pois rankings agora podem passar pelo modelo (a redação é validada) enquanto recusas de abuso e conversa social continuam determinísticas.
+
+O script histórico `tests/run_http_integration.py` pressupõe um champion ausente (`model_loaded: false`) e por isso falha nesta entrega, em que o artefato `sbdb-reconstructed-v1` está carregado por padrão; ele não foi alterado nem usado como evidência desta atualização.
+
 ## Ambiente executado
 
 Sandbox Ubuntu; Node.js 22.23.4, pnpm 11.25.0 e Python 3.12.3. Three.js 0.180.0 e Vite 7.2.2. Dependências Python instaladas no `.venv` conforme `backend/requirements.txt`. Os diagnósticos do projeto estão registrados para JavaScript, HTML, CSS, JSON, Python e TypeScript. O analisador Python inicialmente não resolvia dependências do ambiente virtual; foi adicionada configuração de projeto, e a verificação executável foi feita por pytest e compilação. Não se afirma uma checagem estática Python completamente limpa.

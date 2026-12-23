@@ -156,7 +156,9 @@ GET  /api/assistant/health
 POST /api/assistant/chat
 ```
 
-O frontend chama somente a API Flask por `/api/assistant`; o backend consulta `data/assistant/pha_explorer_knowledge.sqlite3` e, quando `OLLAMA_MODEL` está configurado, envia ao Ollama a pergunta, documentos pertinentes e o registro NASA/JPL integral encontrado. O navegador nunca acessa a porta do Ollama. A base foi gerada das três respostas brutas preservadas da SBDB e contém 2.554 registros, 19 campos por resposta, aliases derivados dos nomes/designações/SPK IDs e 14 documentos específicos do projeto. Ela preserva nulos e a data/proveniência do snapshot; não é todo o conteúdo da SBDB nem uma consulta em tempo real.
+O frontend chama somente a API Flask por `/api/assistant`; o backend consulta `data/assistant/pha_explorer_knowledge.sqlite3` e, quando `OLLAMA_MODEL` está configurado, envia ao Ollama a pergunta, um contexto limitado (resposta base, até dois documentos resumidos e até dois registros) e o histórico confiável da conversa. O navegador nunca acessa a porta do Ollama. A base foi gerada das três respostas brutas preservadas da SBDB e contém 2.554 registros, 19 campos por resposta, aliases derivados dos nomes/designações/SPK IDs e 21 documentos do projeto. Ela preserva nulos e a data/proveniência do snapshot; não é todo o conteúdo da SBDB nem uma consulta em tempo real.
+
+O escopo é decidido pela intenção da frase, não por uma palavra isolada: pedidos de política, receitas, programação ou armas/explosivos são recusados com gentileza mesmo que citem Terra ou Sol, e o assistente oferece uma pergunta de astronomia em vez de responder fora do tema. Marcadores de abuso são comparados como palavras inteiras ("dan" não casa "estudando"). Saudações, agradecimentos, "quem é você", ajuda e "explica de um jeito mais simples" são tratados como conversa. Perguntas como "qual o diâmetro dele?" usam os objetos da resposta anterior, comparações dizem qual objeto é maior e contagens são feitas no banco local. Erros de digitação comuns são tolerados, nomes ausentes do banco PHA são avisados e "crie o apophis" adiciona o objeto à cena sem exigir a palavra "cena" ou "3D".
 
 O assistente reconhece nome completo, `pdes`, designação provisória presente no registro e SPK ID. Os cartões mostram os 19 campos consultados, incluindo classe NEO/PHA, época, elementos orbitais, período, diâmetro, H e MOID. Os 2.554 registros podem ser pesquisados, mas a cena continua exibindo somente 32; resultados fora da cena não recebem ação de foco. O chat explica Sol e Terra, conteúdo e controles da cena, escala, parâmetros orbitais, PHA, MOID, dados ausentes, Ollama e status do ML. As cinco sugestões iniciais cobrem identificação, PHA/risco, números orbitais, cena/controles e classificação ML/score.
 
@@ -168,7 +170,7 @@ O banco já vem incluído no pacote. Para reconstruí-lo dos arquivos raw guarda
 pnpm assistant:db
 ```
 
-O comando valida hashes, assinaturas, campos e contagens antes de substituir o SQLite. `GET /api/assistant/health` informa se a base foi carregada, quantos registros e documentos contém e se o modelo Ollama está instalado.
+O comando valida hashes, assinaturas, campos e contagens antes de substituir o SQLite. `GET /api/assistant/health` é público e minimizado: informa `database_ready`, `ollama_configured`, `ollama_reachable` e `model_available` sem expor URL, nome do modelo, chaves ou contagens do catálogo. Com `OLLAMA_MODEL` ausente, `ollama_configured` é `false` e o assistente opera somente com regras e dados locais; nenhum modelo é chamado.
 
 Para habilitar o modelo local, confirme que o modelo escolhido aparece em `ollama list`. Inicie o backend com as variáveis definidas no mesmo terminal:
 
@@ -178,7 +180,9 @@ export OLLAMA_MODEL=llama3.2
 .venv/bin/gunicorn --bind 127.0.0.1:5001 'backend.app:create_app()'
 ```
 
-Em outro terminal, inicie o frontend com `pnpm dev --host 127.0.0.1` e abra `http://localhost:3000`. O servidor estático `run-offline.sh`/`.bat` só serve a cena compilada e não inicia o backend; o chat integrado exige Flask e o proxy do Vite. `GET /api/assistant/health` informa se o Ollama responde e se o modelo configurado está instalado. Sem Ollama, o fallback local continua respondendo perguntas cobertas pela lógica do projeto.
+Em outro terminal, inicie o frontend com `pnpm dev --host 127.0.0.1` e abra `http://localhost:3000`. O servidor estático `run-offline.sh`/`.bat` só serve a cena compilada e não inicia o backend; o chat integrado exige Flask e o proxy do Vite. `GET /api/assistant/health` expõe o estado de configuração do modelo sem sondar o Ollama. Sem Ollama, o fallback local continua respondendo perguntas cobertas pela lógica do projeto.
+
+A função Vercel `api/assistant/chat.py` aplica a mesma proteção do Flask: origem permitida (allowlist `ALLOWED_ORIGINS` mais a própria origem do site), CORS e limite de requisições por IP (`ASSISTANT_RATE_LIMIT_REQUESTS`, padrão 30 por `RATE_LIMIT_WINDOW_SECONDS`), retornando HTTP 403 para origem proibida e HTTP 429 com `Retry-After` acima do limite. Em serverless o limite é por instância; para um limite compartilhado, configure o firewall/WAF da Vercel. O histórico do navegador é tratado como não confiável: falas do assistente enviadas pelo cliente nunca são repassadas ao modelo como verdade, e a pergunta atual não é duplicada no histórico.
 
 O assistente distingue PHA de probabilidade de impacto, preserva campos ausentes como “não disponível” e mostra a origem NASA/JPL e a data do snapshot. Os 32 PHAs são a seleção usada pela visualização, não o catálogo completo nem dados em tempo real. A visualização 3D é decorativa; as ações só podem focar objetos carregados nela.
 

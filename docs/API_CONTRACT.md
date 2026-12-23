@@ -128,6 +128,14 @@ O limitador usa endereço de conexão `REMOTE_ADDR`, janela deslizante, estado e
 
 Inferência ocorre em executor com concorrência limitada por worker. `INFERENCE_TIMEOUT_SECONDS` limita espera de slot e resposta; a chamada Python de modelo que já bloqueou não pode ser terminada com segurança. Seu slot fica ocupado até completar, impedindo concorrência acima do limite. Deadline não garante interrupção de código malicioso ou não cooperativo; use isolamento de processo se requerido.
 
+## Assistente conversacional (`/api/assistant`)
+
+`GET /api/assistant/health` é público e não sonda o Ollama: retorna `status` (`fallback`), `ollama_configured` (booleano; `false` significa modo somente regras, sem modelo), `ollama_reachable` e `model_available` (`null` = não verificado) e `database_ready`. `POST /api/assistant/chat` recebe `{message, conversation_id?, history?}` (mensagem de 1 a 4000 caracteres, histórico de até 10 mensagens com papéis `user`/`assistant`).
+
+O histórico enviado pelo navegador é informação não confiável: o servidor mantém o histórico da conversa por instância e nunca repassa ao modelo falas do assistente fornecidas pelo cliente. A pergunta atual não é duplicada no histórico. O contexto do modelo é limitado (resposta base, até dois documentos resumidos e até dois registros), e a redação do modelo é descartada se qualquer número mudar em relação à resposta calculada pelo código.
+
+A origem é validada por allowlist explícita mais a própria origem (`ALLOWED_ORIGINS`, padrão `http://localhost:3000`); origem não autorizada recebe `403 origin_forbidden`. O limite por IP é uma janela deslizante em memória (`ASSISTANT_RATE_LIMIT_REQUESTS`, padrão 30; `RATE_LIMIT_WINDOW_SECONDS`, padrão 60) e devolve `429 rate_limited` com `Retry-After`. Isso vale no Flask e na função Vercel `api/assistant/chat.py`; em serverless o limite é por instância, e o firewall/WAF da Vercel deve ser usado para um limite compartilhado.
+
 ## Logs e operação MLOps
 
 Uma linha JSONL por chamada `/predict` registra apenas campos gerados/confiáveis pelo serviço: `request_id`, `status`, `latency_ms`, `version`, `test_type`, `error_unexpected`. Não registra IP, features, valores orbitais, classe prevista, corpo ou texto de exceção. `JSONL_LOG_PATH` configura arquivo; sem caminho, escreve em stdout para coleta pela plataforma. Retenção/rotação é responsabilidade operacional.
